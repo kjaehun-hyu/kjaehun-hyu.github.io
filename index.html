@@ -137,6 +137,7 @@ aside .rl,aside .ft{display:none}aside .nm{font-size:17px;margin-right:8px}aside
 .pc ul{margin:4px 0 0;padding-left:18px;font-size:15px}.pc li{margin-bottom:3px}
 .role{font-size:14px;margin-top:12px;padding:12px;border-radius:10px;background:var(--bg)}
 .badge{align-self:flex-start;font-size:13px;font-weight:600;color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent);border-radius:6px;padding:2px 8px;margin-bottom:8px}
+.note{margin-top:12px;padding:12px 14px;border-radius:10px;border:1px solid light-dark(#f1d48a,#5a4a1e);background:light-dark(#fff8e6,#2a2414);font-size:14px;line-height:1.55}.note::before{content:"안내 ";font-weight:700}
 .pc .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:14px}
 @media(max-width:900px){.pg{grid-template-columns:1fr}}
 </style>
@@ -193,7 +194,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const projects=[
  {when:'2026.08 · 멋쟁이사자처럼 14기 중앙해커톤 · 6인 팀 · 약 3주',badge:'AAC 트랙 입상',title:'BLOOM: 산후 회복기 여성을 위한 AI 웰니스 앱',
   desc:'출산 후 6~24개월 여성의 식단·컨디션·체중·피부 기록을 한곳에 모으고, AI가 맞춤 관리 가이드를 주는 앱. 트랙 약 120팀 중 15팀이 오른 본선에 진출해 입상했습니다.',
-  pts:['앱 데모: 8월 시연용 빌드라 서버·AI 연결 없이 예시 데이터로 동작해요. 아무 이메일·비밀번호로 로그인하면 둘러볼 수 있어요.','React · TypeScript · Tailwind로 화면 구현, Spring Boot 백엔드와 JWT 인증 연동','백엔드가 없는 기능은 localStorage 목업으로 먼저 만들고 API가 준비되면 교체'],
+  note:'앱 데모는 서버 없이 화면만 동작하는 8월 시연용 버전입니다. 회원가입·로그인 저장, AI 상담·식단 분석, 기록 동기화처럼 서버와 AI가 필요한 기능은 예시 데이터로만 보여요. 아무 이메일·비밀번호로 로그인하면 둘러볼 수 있습니다.',pts:['React · TypeScript · Tailwind로 화면 구현, Spring Boot 백엔드와 JWT 인증 연동','백엔드가 없는 기능은 localStorage 목업으로 먼저 만들고 API가 준비되면 교체'],
   role:'프론트엔드 2명 중 화면 구현의 큰 비중을 맡아 인증, 온보딩, 5개 탭(홈·다이어리·관리·AI 대화·마이페이지)을 만들었습니다. React를 막 배운 단계라 AI 코딩 도구로 속도를 내고, 결과물을 직접 띄워 기획과 다른 부분을 찾아 고치는 검증에 집중했습니다.',
   links:[['앱 데모 열기','bloom/'],['최종 제출물','files/BLOOM_해커톤_제출물.pdf'],['기획·디자인 정리','files/BLOOM_기획디자인정리.pdf'],['프론트엔드 정리','files/BLOOM_프론트엔드_정리.pdf'],['백엔드 정리','files/BLOOM_백엔드_정리.pdf']]},
  {when:'2026.10~11 · 한양대 ERICA 애스크톤(ASKTHON) · 3인 융합팀',badge:'우수상',title:'선넘는질문: 혁신은 윤리의 선을 넘어야 하는가',
@@ -214,7 +215,6 @@ const projects=[
   pts:['문제 정의부터 기대효과, 개발 로드맵까지 기획','민감한 HR 데이터를 위해 사내 구동형 오픈소스 LLM 구조 제안'],
   role:'기획에 참여해 문제 정의와 기대효과 분석을 맡았습니다.',links:[['기획서','files/FINNECT_기획서.pdf']]}
 ];
-document.getElementById('cards').innerHTML=projects.map(p=>`<article class="card">${p.badge?`<span class="badge">${esc(p.badge)}</span>`:''}<div class="when">${esc(p.when)}</div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><ul>${p.pts.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="role"><b>내 역할</b> ${esc(p.role)}</div>${p.links.length?`<div class="btns">${p.links.map(([t,h])=>`<a class="btn" href="${esc(h)}">${esc(t)}</a>`).join('')}</div>`:''}</article>`).join('');
 const skills=[
  ['문제 정의·기획',3,'아이디어톤 PM(경쟁 분석·포지셔닝 맵·수익구조), FIN:NECT 기획, BA 경진대회 주제·가설 설계'],
  ['결과 전달',3,'기획서·시장조사 리포트, BA 경진대회 발표 자료(가설 수정 과정을 순서대로 설명)'],
@@ -227,7 +227,7 @@ const skills=[
  ['엑셀',3,'컴퓨터활용능력 1급'],
  ['시각화 툴(Tableau)',1,'BOAZ 재지원과 함께 실습 계획']
 ];
-document.getElementById('cards').innerHTML=projects.map(p=>`<article class="c pc">${p.badge?`<span class="badge">${esc(p.badge)}</span>`:''}<div class="when">${esc(p.when)}</div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><ul>${p.pts.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="role"><b>내 역할</b> ${esc(p.role)}</div>${p.links.length?`<div class="btns">${p.links.map(([t,h])=>`<a class="btn" href="${esc(h)}">${esc(t)}</a>`).join('')}</div>`:''}</article>`).join('');
+document.getElementById('cards').innerHTML=projects.map(p=>`<article class="c pc">${p.badge?`<span class="badge">${esc(p.badge)}</span>`:''}<div class="when">${esc(p.when)}</div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><ul>${p.pts.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="role"><b>내 역할</b> ${esc(p.role)}</div>${p.note?`<div class="note">${esc(p.note)}</div>`:''}${p.links.length?`<div class="btns">${p.links.map(([t,h])=>`<a class="btn" href="${esc(h)}">${esc(t)}</a>`).join('')}</div>`:''}</article>`).join('');
 const lv={3:['p3','실전에서 써 봄'],2:['p2','배우는 중'],1:['p1','계획']};
 document.getElementById('skillrows').innerHTML=skills.map(([n,l,w])=>`<tr><td data-l="역량">${esc(n)}</td><td data-l="단계"><span class="pill ${lv[l][0]}">${lv[l][1]}</span></td><td data-l="근거">${esc(w)}</td></tr>`).join('');
 const focus=[['SQL',2,'배우는 중'],['통계',2,'배우는 중'],['Python',1,'기초'],['문제 정의·기획',3,'실전'],['협업',3,'실전']];
