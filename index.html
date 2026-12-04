@@ -232,7 +232,7 @@ main{padding:30px clamp(16px,3.2vw,44px) 64px;max-width:1220px;width:100%}
 .pc .hd{padding:20px 22px 0}
 .pc .tags{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start;margin-bottom:10px}
 .tag{flex:none;white-space:nowrap;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:6px;background:var(--canvas);color:var(--ink2)}
-.tag.award{background:var(--gold-t);color:var(--gold)}
+.tag.prize{background:var(--gold-t);color:var(--gold)}
 .pc .when{font-size:13px;color:var(--ink3);margin-bottom:4px}
 .pc h3{font-size:18px}
 .pc .bd{padding:10px 22px 0;display:grid;gap:12px}
@@ -388,7 +388,7 @@ const catOf=p=>p.title.startsWith('BLOOM')?['개발']:p.title.startsWith('선넘
 projects.forEach(p=>{p.cats=catOf(p);if(p.badge)p.cats.unshift('수상')});
 $('pcount').textContent=projects.length;
 const ext='target="_blank" rel="noopener"';
-const card=p=>`<article class="pc${p.badge?' win':''}"><div class="hd"><div class="tags">${p.badge?`<span class="tag award">${esc(p.badge)}</span>`:''}${p.cats.filter(c=>c!=='수상').map(c=>`<span class="tag">${esc(c)}</span>`).join('')}</div><div class="when">${esc(p.when)}</div><h3>${esc(p.title)}</h3></div>
+const card=p=>`<article class="pc${p.badge?' win':''}"><div class="hd"><div class="tags">${p.badge?`<span class="tag prize">${esc(p.badge)}</span>`:''}${p.cats.filter(c=>c!=='수상').map(c=>`<span class="tag">${esc(c)}</span>`).join('')}</div><div class="when">${esc(p.when)}</div><h3>${esc(p.title)}</h3></div>
 <div class="bd"><p>${esc(p.desc)}</p><ul>${p.pts.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="role"><b>내 역할</b>${esc(p.role)}</div>${p.note?`<div class="notice"><b>데모 안내</b>${esc(p.note)}</div>`:''}</div>
 ${p.links.length?`<div class="ft">${p.links.map(([t,h],i)=>`<a class="btn${i===0?' solid':''}" href="${esc(h)}" ${ext}>${esc(t)}</a>`).join('')}</div>`:''}</article>`;
 const cats=['전체','수상','분석','기획','개발'];let cur='전체';
