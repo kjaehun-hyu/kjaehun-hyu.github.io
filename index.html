@@ -166,17 +166,18 @@ th{font-size:13px;color:var(--soft);font-weight:600}td:first-child{font-weight:6
 
 <style>
 .bf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.bf .it a{color:var(--blue);font-size:13px;margin-left:4px}.bf .it b{display:block;font-size:15px}.bf .mk{font-size:15px;padding:4px 0 10px;border-bottom:1px solid var(--line)}
 .bf .it{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.bf .it:last-child{border:0}
 .sample{display:inline-block;font-size:12px;color:var(--soft);border:1px dashed var(--line);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
 @media(max-width:900px){.bf{grid-template-columns:1fr}}
 </style>
 <section id="briefing" class="sec">
-  <div class="hd"><div><h2>오늘의 브리핑 <span class="sample">준비 중</span></h2><span class="soft small">매일 아침 밤사이 해외·국내 소식을 자동으로 정리해 이 자리와 텔레그램에 올리는 봇을 만들고 있습니다.</span></div></div>
-  <div class="bf">
+  <div class="hd"><div><h2>오늘의 브리핑 <span class="sample" id="bfdate">불러오는 중</span></h2><span class="soft small">매일 아침 밤사이 해외·국내 소식을 AI가 웹에서 찾아 정리해 이 자리에 올립니다.</span></div></div>
+  <div id="bfbody"><div class="bf">
     <div class="c"><h3>밤사이 해외</h3><div class="it soft">미국 증시 마감 · 환율 흐름</div><div class="it soft">주요 해외 뉴스 3~5개</div></div>
     <div class="c"><h3>국내 · 오늘 포인트</h3><div class="it soft">주요 국내 뉴스 3~5개</div><div class="it soft">오늘 시장과 일상에 영향 줄 포인트</div></div>
-  </div>
-  <p class="small soft" style="margin-top:10px">구조: GitHub Actions 예약 실행 → 뉴스 수집 → AI 요약 → 텔레그램 전송 · 이 페이지 갱신</p>
+  </div></div>
+  <p class="small soft" style="margin-top:10px">구조: 매일 07:43 예약 실행 → 웹 검색 → AI(Claude) 요약 → 이 페이지 자동 갱신 · <a href="briefing/archive.json" target="_blank" rel="noopener">지난 브리핑 목록</a></p>
 </section>
 
 <style>
@@ -237,6 +238,12 @@ const lv={3:['p3','실전에서 써 봄'],2:['p2','배우는 중'],1:['p1','계�
 document.getElementById('skillrows').innerHTML=skills.map(([n,l,w])=>`<tr><td data-l="역량">${esc(n)}</td><td data-l="단계"><span class="pill ${lv[l][0]}">${lv[l][1]}</span></td><td data-l="근거">${esc(w)}</td></tr>`).join('');
 const focus=[['SQL',2,'배우는 중'],['통계',2,'배우는 중'],['Python',1,'기초'],['문제 정의·기획',3,'실전'],['협업',3,'실전']];
 document.getElementById('lvl').innerHTML=focus.map(([n,l,t])=>`<div><span>${esc(n)}</span><small>${esc(t)}</small><span class="seg">${[1,2,3].map(k=>`<i class="${k<=l?'f':''}"></i>`).join('')}</span></div>`).join('');
+const safeUrl=u=>/^https?:\/\//.test(String(u||''))?String(u):'';
+const item=x=>`<div class="it"><b>${esc(x.title)}</b>${esc(x.summary)}${safeUrl(x.url)?`<a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.source||'출처')}</a>`:''}</div>`;
+fetch('briefing/latest.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+document.getElementById('bfdate').textContent=d.date+' 기준';
+document.getElementById('bfbody').innerHTML=`<div class="bf"><div class="c"><h3>밤사이 해외</h3>${d.markets?`<div class="mk">${esc(d.markets)}</div>`:''}${(d.overseas||[]).map(item).join('')}</div><div class="c"><h3>국내</h3>${(d.domestic||[]).map(item).join('')}${(d.points||[]).length?`<h3 style="margin-top:14px">오늘 포인트</h3>${d.points.map(t=>`<div class="it">${esc(t)}</div>`).join('')}`:''}</div></div>`;
+}).catch(()=>{document.getElementById('bfdate').textContent='내일 아침부터 채워져요';});
 const links=[...document.querySelectorAll('#nav a')];
 const secs=[...document.querySelectorAll('main section')];
 const show=()=>{const id=(location.hash||'#dashboard').slice(1);const t=secs.find(x=>x.id===id)||secs[0];
