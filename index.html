@@ -1,51 +1,240 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>멋쟁이사자처럼</title>
-
-    <meta property="og:title" content="멋쟁이사자처럼">
-    <meta property="og:description" content="멋쟁이사자처럼과 즐거운 코딩">
-    <meta property="og:image" content="https://kjaehun-hyu.github.io/thumbnail.jpg">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김재훈 성장 대시보드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 차분하고 정직한 신입 데이터 분석가. 과장 없이 사실과 숫자.
+   IDEA: 개인 성장 대시보드. 내 이력을 분석 도구 화면처럼 보여준다.
+   PICTURE: 첫 화면의 KPI 카드 4개와 2026 활동 타임라인.
+   COLOUR and TYPE: 흰 카드, 연회색 바탕, 코발트 블루 하나, 초록은 성과 표시만. IBM Plex Sans KR.
+   LAYOUT: 왼쪽 고정 사이드바 + 오른쪽 섹션 스크롤. 좁은 화면에선 위쪽 가로 메뉴. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#0f1115);--card:light-dark(#fff,#171a20);--ink:light-dark(#1b1f24,#e9ebee);--soft:light-dark(#6b737d,#9aa2ad);--line:light-dark(#e6e8ec,#262b33);--blue:light-dark(#2457d6,#6d9bff);--tint:light-dark(#eef4ff,#1b2540);--good:light-dark(#16803c,#4ade80);--track:light-dark(#eef0f3,#252a32)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit}h2{font-size:clamp(22px,2.4vw,28px);line-height:1.2;margin:0 0 6px}h3{font-size:17px;line-height:1.35;margin:0 0 8px}p{margin:0 0 10px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}.soft{color:var(--soft)}.small{font-size:14px}
+.sec{padding:36px 0 8px}.sec>.hd{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--tint);color:var(--blue);text-decoration:none;font-size:15px;font-weight:600}
+.btn:hover,.btn:focus-visible{background:var(--blue);color:#fff;outline:none}
+.scroll{overflow-x:auto}html{scroll-padding-top:24px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
+<style>
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;background:var(--card);border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column}
+aside .nm{font-size:19px;font-weight:700}aside .rl{color:var(--soft);font-size:14px;margin:2px 0 24px}
+aside nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;font-size:15px;color:var(--soft);text-decoration:none;margin-bottom:2px}
+aside nav a:hover{color:var(--ink);background:var(--bg)}aside nav a.on{background:var(--tint);color:var(--blue);font-weight:600}
+aside .ft{margin-top:auto;font-size:13px;color:var(--soft)}
+main{padding:28px clamp(16px,3vw,40px) 60px;max-width:1180px;width:100%}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:sticky;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:12px 16px;border-right:0;border-bottom:1px solid var(--line);z-index:5}
+aside .rl,aside .ft{display:none}aside .nm{font-size:17px;margin-right:8px}aside nav{display:flex;overflow-x:auto;gap:2px;width:100%}aside nav a{flex:none;min-height:40px;font-size:14px}html{scroll-padding-top:110px}}
+</style>
+<div class="app">
+<aside>
+  <div class="nm">김재훈</div>
+  <div class="rl">데이터 분석가 지망</div>
+  <nav id="nav">
+    <a href="#dashboard" class="on">대시보드</a>
+    <a href="#analysis">대표 분석</a>
+    <a href="#projects">프로젝트</a>
+    <a href="#skills">역량</a>
+    <a href="#briefing">오늘의 브리핑</a>
+    <a href="#contact">연락</a>
+  </nav>
+  <div class="ft">2026.12 기준</div>
+</aside>
+<main>
 
-    <h1>모두를 위한 코딩 강의 - 테킷</h1>
-
-    <div>
-
-        <h2>멋쟁이사자처럼 스쿨</h2>
-
-        <p>멋쟁이사자처럼 스쿨이 <br>여러분을 환영합니다.</p>
-
-
-        <ol>
-            <li>
-                <a href="https://likelion-pbl-five.vercel.app/react/2f044860a4f4819890dfced14fd7097b">
-                    프론트엔드 스쿨
-                </a>
-            </li>
-
-            <li>
-                <a href="https://likelion-pbl-five.vercel.app/react/2f044860a4f4819890dfced14fd7097b" target="_blank">
-                    백엔드 스쿨
-                </a>
-            </li>
-
-
-            <li>
-                <a href="#">
-                    블록체인 스쿨
-                </a>
-            </li>
-        </ol>
-
+<style>
+.top{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.top h1{font-size:clamp(26px,3vw,32px);line-height:1.15;margin:0}
+.intro{color:var(--soft);margin:0 0 20px;max-width:46em}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kp small{color:var(--soft);font-size:13px}.kp b{display:block;font-size:clamp(26px,2.6vw,32px);line-height:1.15;margin:6px 0 4px;white-space:nowrap}.kp span{color:var(--good);font-size:13px}
+.row{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.tl{list-style:none;margin:6px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:4.6em;top:8px;bottom:8px;width:2px;background:var(--track)}
+.tl li{display:grid;grid-template-columns:4em minmax(0,1fr);gap:22px;padding:7px 0;position:relative;font-size:15px}
+.tl li::before{content:"";position:absolute;left:calc(4.6em - 4px);top:15px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--blue)}
+.tl li.hit::before{background:var(--blue)}.tl time{color:var(--soft);font-size:14px;white-space:nowrap;text-align:right}.tl em{font-style:normal;color:var(--good);font-size:13px;margin-left:6px;white-space:nowrap}
+.lvl{display:grid;gap:14px;margin-top:6px}.lvl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:15px}
+.lvl small{color:var(--soft);font-size:13px;text-align:right}.seg{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.seg i{height:8px;border-radius:9px;background:var(--track)}.seg i.f{background:var(--blue)}
+@media(max-width:900px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:1fr}}
+</style>
+<section id="dashboard">
+  <div class="top"><h1>성장 대시보드</h1><span class="soft small">2026.12 기준</span></div>
+  <p class="intro">한양대학교 ERICA 경영학부 3학년 김재훈입니다. 문제를 먼저 정의하고 끝까지 검증하는 데이터 분석가를 준비하고 있습니다.</p>
+  <div class="kp">
+    <div class="c"><small>분석한 행동 기록</small><b>2,069만 행</b><span>BA 경진대회 출품</span></div>
+    <div class="c"><small>해커톤 본선 진출</small><b>15 / 120팀</b><span>AAC 트랙 입상</span></div>
+    <div class="c"><small>참여 프로젝트</small><b>6개</b><span>분석 2 · 기획 2 · 개발 1 · 탐구 1</span></div>
+    <div class="c"><small>TOEIC</small><b>900</b><span>컴퓨터활용능력 1급</span></div>
+  </div>
+  <div class="row">
+    <div class="c"><h3>2026 활동 타임라인</h3>
+      <ol class="tl">
+        <li><time>3월</time><span>경영학부 편입 (학점은행제로 2년 준비)</span></li>
+        <li><time>5월</time><span>멋사 아이디어톤 MELTI, PM</span></li>
+        <li><time>6월</time><span>FIN:NECT 챌린지 기획 · VIX 데이터 분석 팀 과제</span></li>
+        <li class="hit"><time>8월</time><span>멋사 14기 중앙해커톤 BLOOM<em>AAC 트랙 입상</em></span></li>
+        <li><time>9월</time><span>BDAI 데이터분석 입문반(SQL) 시작</span></li>
+        <li class="hit"><time>10~11월</time><span>애스크톤 선넘는질문<em>우수상</em></span></li>
+        <li class="hit"><time>12월</time><span>BA 경진대회 1인 출품, 블프 할인율 분석</span></li>
+      </ol>
     </div>
+    <div class="c"><h3>지금 채우는 역량</h3>
+      <div class="lvl" id="lvl"></div>
+      <p class="small soft" style="margin-top:14px">칸 3개 = 실전에서 써 봄 · 2개 = 배우는 중 · 1개 = 기초</p>
+    </div>
+  </div>
+</section>
 
+<style>
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.tag{font-size:13px;font-weight:600;color:var(--blue)}
+.st{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.st li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:10px;padding:14px;border-radius:10px;background:var(--bg)}
+.st b{font-size:15px}.st p{margin:2px 0 0;font-size:15px}.lb{font-size:13px;font-weight:600}.no{color:#d23b30}.ok{color:var(--good)}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.mini div{border-top:2px solid var(--ink);padding-top:6px}.mini b{display:block;font-size:22px;white-space:nowrap}.mini span{font-size:13px;color:var(--soft)}
+@media(max-width:900px){.ba{grid-template-columns:1fr}}
+</style>
+<section id="analysis" class="sec">
+  <div class="hd"><div><h2>대표 분석</h2><span class="soft small">제4회 Business Analytics 경진대회 · 2026.12 · 1인 출품</span></div></div>
+  <div class="ba">
+    <div class="c">
+      <span class="tag">질문</span>
+      <h3 style="font-size:21px">블랙프라이데이 할인율, 판매량에 따라 달라야 할까?</h3>
+      <p>뷰티 소모품 온라인 쇼핑몰의 2019년 블랙프라이데이 기록으로, 상품 그룹별로 몇 % 할인해야 이익이 가장 큰지 확인했습니다. 결론만이 아니라 가설을 세우고 틀린 걸 확인하고 다시 세운 과정을 순서대로 담았습니다.</p>
+      <div class="mini"><div><b>2,069만</b><span>행동 기록(행)</span></div><div><b>34,893</b><span>분석한 상품</span></div><div><b>3번</b><span>가설 수정</span></div></div>
+      <p class="small soft">데이터: Kaggle eCommerce Events History in Cosmetics Shop (REES46 Open CDP). 방법: 판매량 그룹 × 할인 구간 비교, Welch t검정, 신뢰구간, 마진 20~81% 민감도 분석.</p>
+      <p class="small soft">작업 방식: 주제·가설·판정 기준·해석은 직접 정했고, 데이터 처리와 계산, 슬라이드 제작은 AI 도구(Claude)와 함께 했습니다.</p>
+      <a class="btn" href="files/BA_경진대회_발표자료.pdf">발표 자료 보기 (PDF)</a>
+    </div>
+    <div class="c">
+      <span class="tag">가설이 바뀐 과정</span>
+      <ol class="st" style="margin-top:10px">
+        <li><b>가설 1</b><div><span class="lb no">틀림</span><p>잘 팔리는 상품은 낮게, 안 팔리는 상품은 높게 할인하는 게 이익이다. 판매량만 보면 맞아 보였지만, 기준을 이익으로 바꾸자 대부분의 그룹에서 2~10% 할인이 가장 이익이었다.</p></div></li>
+        <li><b>가설 2</b><div><span class="lb">일부 수정</span><p>이익이 가장 큰 할인율은 판매량이 아니라 마진에 따라 달라진다. 1위 구간이 2위보다 확실히 나을 때만 권고하도록 판정 기준을 미리 정하고 검정했다.</p></div></li>
+        <li><b>가설 3</b><div><span class="lb ok">현재 결론</span><p>마진을 20%에서 81%까지 바꿔 보니, 2~10% 권고가 유지되는 한계가 그룹마다 달랐다(37~51%). 결론을 뒤집는 조건은 마진이다.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pc{display:flex;flex-direction:column}.pc .when{font-size:13px;color:var(--soft);margin-bottom:4px}
+.pc ul{margin:4px 0 0;padding-left:18px;font-size:15px}.pc li{margin-bottom:3px}
+.role{font-size:14px;margin-top:12px;padding:12px;border-radius:10px;background:var(--bg)}
+.badge{align-self:flex-start;font-size:13px;font-weight:600;color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent);border-radius:6px;padding:2px 8px;margin-bottom:8px}
+.pc .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:14px}
+@media(max-width:900px){.pg{grid-template-columns:1fr}}
+</style>
+<section id="projects" class="sec">
+  <div class="hd"><div><h2>프로젝트</h2><span class="soft small">카드마다 제가 맡은 역할을 따로 적었습니다.</span></div></div>
+  <div class="pg" id="cards"></div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}td:first-child{font-weight:600;white-space:nowrap}
+.pill{display:inline-block;white-space:nowrap;font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px}.p3{background:var(--tint);color:var(--blue)}.p2{background:color-mix(in srgb,#d9a21b 18%,transparent);color:light-dark(#8a6100,#f0c35a)}.p1{background:var(--track);color:var(--soft)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--soft);font-weight:400;font-size:13px}}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}.plan ul{margin:0;padding-left:18px;font-size:15px}.plan li{margin-bottom:4px}
+@media(max-width:900px){.plan{grid-template-columns:1fr}}
+</style>
+<section id="skills" class="sec">
+  <div class="hd"><div><h2>역량</h2><span class="soft small">분석의 앞단(문제 정의)과 뒷단(전달·협업)은 실전에서 해 봤고, 가운데(직접 분석)는 지금 채우는 중입니다.</span></div></div>
+  <div class="c scroll"><table class="stack"><thead><tr><th>역량</th><th>단계</th><th>근거</th></tr></thead><tbody id="skillrows"></tbody></table></div>
+  <div class="plan">
+    <div class="c"><h3>~2027년 상반기</h3><ul><li>SQLD 재응시, 자격 취득</li><li>BDAI 데이터분석 입문반 수료</li><li>공개 데이터 SQL 분석 프로젝트, GitHub 공개</li><li>산업경영공학 다전공 신청</li></ul></div>
+    <div class="c"><h3>~2027년 하반기</h3><ul><li>여름방학 단기 현장실습</li><li>BOAZ 데이터시각화 부문 재지원, Tableau 실습</li><li>ADsP 취득</li></ul></div>
+    <div class="c"><h3>2028년 이후</h3><ul><li>졸업</li><li>실무 데이터로 분석 경험 쌓기</li><li>경영 문제를 데이터로 푸는 분석가로 성장</li></ul></div>
+  </div>
+</section>
+
+<style>
+.bf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.bf .it{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.bf .it:last-child{border:0}
+.sample{display:inline-block;font-size:12px;color:var(--soft);border:1px dashed var(--line);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+@media(max-width:900px){.bf{grid-template-columns:1fr}}
+</style>
+<section id="briefing" class="sec">
+  <div class="hd"><div><h2>오늘의 브리핑 <span class="sample">준비 중</span></h2><span class="soft small">매일 아침 밤사이 해외·국내 소식을 자동으로 정리해 이 자리와 텔레그램에 올리는 봇을 만들고 있습니다.</span></div></div>
+  <div class="bf">
+    <div class="c"><h3>밤사이 해외</h3><div class="it soft">미국 증시 마감 · 환율 흐름</div><div class="it soft">주요 해외 뉴스 3~5개</div></div>
+    <div class="c"><h3>국내 · 오늘 포인트</h3><div class="it soft">주요 국내 뉴스 3~5개</div><div class="it soft">오늘 시장과 일상에 영향 줄 포인트</div></div>
+  </div>
+  <p class="small soft" style="margin-top:10px">구조: GitHub Actions 예약 실행 → 뉴스 수집 → AI 요약 → 텔레그램 전송 · 이 페이지 갱신</p>
+</section>
+
+<style>
+.ct{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+</style>
+<section id="contact" class="sec">
+  <div class="c ct"><div><h2>연락</h2><p class="soft" style="margin:0">이메일 kjaehun@hanyang.ac.kr</p></div><span class="small soft">© 2026 김재훈</span></div>
+</section>
+
+</main>
+</div>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const projects=[
+ {when:'2026.08 · 멋쟁이사자처럼 14기 중앙해커톤 · 6인 팀 · 약 3주',badge:'AAC 트랙 입상',title:'BLOOM: 산후 회복기 여성을 위한 AI 웰니스 앱',
+  desc:'출산 후 6~24개월 여성의 식단·컨디션·체중·피부 기록을 한곳에 모으고, AI가 맞춤 관리 가이드를 주는 앱. 트랙 약 120팀 중 15팀이 오른 본선에 진출해 입상했습니다.',
+  pts:['React · TypeScript · Tailwind로 화면 구현, Spring Boot 백엔드와 JWT 인증 연동','백엔드가 없는 기능은 localStorage 목업으로 먼저 만들고 API가 준비되면 교체'],
+  role:'프론트엔드 2명 중 화면 구현의 큰 비중을 맡아 인증, 온보딩, 5개 탭(홈·다이어리·관리·AI 대화·마이페이지)을 만들었습니다. React를 막 배운 단계라 AI 코딩 도구로 속도를 내고, 결과물을 직접 띄워 기획과 다른 부분을 찾아 고치는 검증에 집중했습니다.',
+  links:[['기획·디자인 정리','files/BLOOM_기획디자인정리.pdf'],['프론트엔드 정리','files/BLOOM_프론트엔드_정리.pdf'],['백엔드 정리','files/BLOOM_백엔드_정리.pdf']]},
+ {when:'2026.10~11 · 한양대 ERICA 애스크톤(ASKTHON) · 3인 융합팀',badge:'우수상',title:'선넘는질문: 혁신은 윤리의 선을 넘어야 하는가',
+  desc:'"성공하면 괜찮다"는 기준은 결과가 나와야만 쓸 수 있다는 점에 주목해, 결과를 모르는 창업자가 넘어도 되는 선을 가리는 질문으로 바꿔 나간 질문 탐구 대회 출품작입니다.',
+  pts:['페이스북·유튜브와 이루다·케임브리지 애널리티카·클리어뷰 AI 사례 비교','생존자 편향과 사후 판단 개념으로 질문을 세 단계로 다듬음'],
+  role:'경영학부·디자인대학·컴퓨터학부 3인 팀에서 경영학 관점의 분석을 맡았습니다.',links:[]},
+ {when:'2026.05 · 멋쟁이사자처럼 아이디어톤 · 4인 팀',badge:'',title:'MELTI: AI 성향 분석과 디지털 트윈으로 하는 매칭 서비스',
+  desc:'사용자의 가치관·성향을 AI로 분석하고, 디지털 트윈끼리 먼저 대화해 보게 해서 탐색 피로를 줄이는 매칭 서비스 기획입니다.',
+  pts:['로컬 LLM으로 API 비용을 줄이는 운영 구조 설계','B2C·B2B 타깃과 수익구조 설계'],
+  role:'PM으로 기획서, 시장조사 리포트, 경쟁 서비스 포지셔닝 맵, 수익구조를 맡았습니다. 팀원이 제안한 \'AI 대화 멘트 추천\' 기능이 서비스의 핵심가치와 어긋난다고 보고, 근거를 들어 토론한 끝에 빼기로 합의했습니다.',
+  links:[['기획서','files/MELTI_기획서.pdf']]},
+ {when:'2026 1학기 · 파이썬을 활용한 데이터분석 기초 기말 과제 · 4인 팀',badge:'',title:'VIX 공포지수로 산업별 주가를 예측할 수 있을까',
+  desc:'2005~2026년 VIX와 산업별 ETF 5종 데이터로 위기 이후 수익률 패턴을 분석하고, 2026년 3월 사건의 실제 수익률과 비교했습니다. 결과는 가설 기각이었고, 왜 틀렸는지를 정리했습니다.',
+  pts:['yfinance · pandas · matplotlib으로 수집과 시각화','상관계수가 최대 0.197로 낮고 위기 유형마다 패턴이 달라 보편 모델로는 한계'],
+  role:'4인 팀의 팀원으로 참여했습니다. 가설이 틀린 결과를 숨기지 않고 이유를 정리한 경험이, 이후 BA 경진대회에서 가설을 고쳐 가며 분석하는 방식으로 이어졌습니다.',links:[]},
+ {when:'2026.06 · 카카오 FIN:NECT 챌린지',badge:'',title:'AI로 프로젝트 팀(TFT) 조합을 추천하는 조직 운영 시스템',
+  desc:'직무·연차 중심의 HR 데이터로는 "누구와 함께 일할 때 성과가 나는가"를 알 수 없다는 문제에서 출발해, 흩어진 역량 데이터를 구조화하고 협업 병목을 미리 보여주는 시스템을 기획했습니다.',
+  pts:['문제 정의부터 기대효과, 개발 로드맵까지 기획','민감한 HR 데이터를 위해 사내 구동형 오픈소스 LLM 구조 제안'],
+  role:'기획에 참여해 문제 정의와 기대효과 분석을 맡았습니다.',links:[]}
+];
+document.getElementById('cards').innerHTML=projects.map(p=>`<article class="card">${p.badge?`<span class="badge">${esc(p.badge)}</span>`:''}<div class="when">${esc(p.when)}</div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><ul>${p.pts.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="role"><b>내 역할</b> ${esc(p.role)}</div>${p.links.length?`<div class="btns">${p.links.map(([t,h])=>`<a class="btn" href="${esc(h)}">${esc(t)}</a>`).join('')}</div>`:''}</article>`).join('');
+const skills=[
+ ['문제 정의·기획',3,'아이디어톤 PM(경쟁 분석·포지셔닝 맵·수익구조), FIN:NECT 기획, BA 경진대회 주제·가설 설계'],
+ ['결과 전달',3,'기획서·시장조사 리포트, BA 경진대회 발표 자료(가설 수정 과정을 순서대로 설명)'],
+ ['협업',3,'중앙해커톤 6인 팀에서 백엔드와 API 연동 협업, 애스크톤 3인 융합팀'],
+ ['생성형 AI 활용',3,'BLOOM 개발과 BA 분석에 AI 도구 활용, 결과를 직접 띄워 보고 검증'],
+ ['React',3,'멋사 정규 세션 10주 이상, 중앙해커톤에서 화면 구현'],
+ ['SQL',2,'BDAI 데이터분석 입문반(MySQL): JOIN, CTE, 윈도우 함수, RFM, 퍼널 분석. SQLD 재응시 준비'],
+ ['통계',2,'경영통계분석 1·2: 가설검정, t검정. BA 경진대회에서 직접 적용'],
+ ['Python',2,'파이썬을 활용한 데이터분석 기초, 멋사 파이썬 스터디. 다음 목표는 pandas로 프로젝트 1회'],
+ ['엑셀',3,'컴퓨터활용능력 1급'],
+ ['시각화 툴(Tableau)',1,'BOAZ 재지원과 함께 실습 계획']
+];
+document.getElementById('cards').innerHTML=projects.map(p=>`<article class="c pc">${p.badge?`<span class="badge">${esc(p.badge)}</span>`:''}<div class="when">${esc(p.when)}</div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><ul>${p.pts.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="role"><b>내 역할</b> ${esc(p.role)}</div>${p.links.length?`<div class="btns">${p.links.map(([t,h])=>`<a class="btn" href="${esc(h)}">${esc(t)}</a>`).join('')}</div>`:''}</article>`).join('');
+const lv={3:['p3','실전에서 써 봄'],2:['p2','배우는 중'],1:['p1','계획']};
+document.getElementById('skillrows').innerHTML=skills.map(([n,l,w])=>`<tr><td data-l="역량">${esc(n)}</td><td data-l="단계"><span class="pill ${lv[l][0]}">${lv[l][1]}</span></td><td data-l="근거">${esc(w)}</td></tr>`).join('');
+const focus=[['SQL',2,'배우는 중'],['통계',2,'배우는 중'],['Python',1,'기초'],['문제 정의·기획',3,'실전'],['협업',3,'실전']];
+document.getElementById('lvl').innerHTML=focus.map(([n,l,t])=>`<div><span>${esc(n)}</span><small>${esc(t)}</small><span class="seg">${[1,2,3].map(k=>`<i class="${k<=l?'f':''}"></i>`).join('')}</span></div>`).join('');
+const links=[...document.querySelectorAll('#nav a')];
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+}
+</script>
 </body>
-
 </html>
