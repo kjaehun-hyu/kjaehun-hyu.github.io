@@ -18,7 +18,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
 a{color:inherit}h2{font-size:clamp(22px,2.4vw,28px);line-height:1.2;margin:0 0 6px}h3{font-size:17px;line-height:1.35;margin:0 0 8px}p{margin:0 0 10px}
 .c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}.soft{color:var(--soft)}.small{font-size:14px}
-.sec{padding:36px 0 8px}.sec>.hd{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sec{padding:0 0 8px}.sec>.hd{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--tint);color:var(--blue);text-decoration:none;font-size:15px;font-weight:600}
 .btn:hover,.btn:focus-visible{background:var(--blue);color:#fff;outline:none}
 .scroll{overflow-x:auto}html{scroll-padding-top:24px;scroll-behavior:smooth}
@@ -33,6 +33,7 @@ aside .nm{font-size:19px;font-weight:700}aside .rl{color:var(--soft);font-size:1
 aside nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;font-size:15px;color:var(--soft);text-decoration:none;margin-bottom:2px}
 aside nav a:hover{color:var(--ink);background:var(--bg)}aside nav a.on{background:var(--tint);color:var(--blue);font-weight:600}
 aside .ft{margin-top:auto;font-size:13px;color:var(--soft)}
+main section{display:none}main section.show{display:block;animation:fade .25s ease-out}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 main{padding:28px clamp(16px,3vw,40px) 60px;max-width:1180px;width:100%}
 @media(max-width:900px){.app{grid-template-columns:1fr}aside{position:sticky;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:12px 16px;border-right:0;border-bottom:1px solid var(--line);z-index:5}
 aside .rl,aside .ft{display:none}aside .nm{font-size:17px;margin-right:8px}aside nav{display:flex;overflow-x:auto;gap:2px;width:100%}aside nav a{flex:none;min-height:40px;font-size:14px}html{scroll-padding-top:110px}}
@@ -194,11 +195,11 @@ const projects=[
   desc:'출산 후 6~24개월 여성의 식단·컨디션·체중·피부 기록을 한곳에 모으고, AI가 맞춤 관리 가이드를 주는 앱. 트랙 약 120팀 중 15팀이 오른 본선에 진출해 입상했습니다.',
   pts:['React · TypeScript · Tailwind로 화면 구현, Spring Boot 백엔드와 JWT 인증 연동','백엔드가 없는 기능은 localStorage 목업으로 먼저 만들고 API가 준비되면 교체'],
   role:'프론트엔드 2명 중 화면 구현의 큰 비중을 맡아 인증, 온보딩, 5개 탭(홈·다이어리·관리·AI 대화·마이페이지)을 만들었습니다. React를 막 배운 단계라 AI 코딩 도구로 속도를 내고, 결과물을 직접 띄워 기획과 다른 부분을 찾아 고치는 검증에 집중했습니다.',
-  links:[['기획·디자인 정리','files/BLOOM_기획디자인정리.pdf'],['프론트엔드 정리','files/BLOOM_프론트엔드_정리.pdf'],['백엔드 정리','files/BLOOM_백엔드_정리.pdf']]},
+  links:[['최종 제출물','files/BLOOM_해커톤_제출물.pdf'],['기획·디자인 정리','files/BLOOM_기획디자인정리.pdf'],['프론트엔드 정리','files/BLOOM_프론트엔드_정리.pdf'],['백엔드 정리','files/BLOOM_백엔드_정리.pdf']]},
  {when:'2026.10~11 · 한양대 ERICA 애스크톤(ASKTHON) · 3인 융합팀',badge:'우수상',title:'선넘는질문: 혁신은 윤리의 선을 넘어야 하는가',
   desc:'"성공하면 괜찮다"는 기준은 결과가 나와야만 쓸 수 있다는 점에 주목해, 결과를 모르는 창업자가 넘어도 되는 선을 가리는 질문으로 바꿔 나간 질문 탐구 대회 출품작입니다.',
   pts:['페이스북·유튜브와 이루다·케임브리지 애널리티카·클리어뷰 AI 사례 비교','생존자 편향과 사후 판단 개념으로 질문을 세 단계로 다듬음'],
-  role:'경영학부·디자인대학·컴퓨터학부 3인 팀에서 경영학 관점의 분석을 맡았습니다.',links:[]},
+  role:'경영학부·디자인대학·컴퓨터학부 3인 팀에서 경영학 관점의 분석을 맡았습니다.',links:[['최종 발표 자료','files/애스크톤_최종발표자료.pdf']]},
  {when:'2026.05 · 멋쟁이사자처럼 아이디어톤 · 4인 팀',badge:'',title:'MELTI: AI 성향 분석과 디지털 트윈으로 하는 매칭 서비스',
   desc:'사용자의 가치관·성향을 AI로 분석하고, 디지털 트윈끼리 먼저 대화해 보게 해서 탐색 피로를 줄이는 매칭 서비스 기획입니다.',
   pts:['로컬 LLM으로 API 비용을 줄이는 운영 구조 설계','B2C·B2B 타깃과 수익구조 설계'],
@@ -207,11 +208,11 @@ const projects=[
  {when:'2026 1학기 · 파이썬을 활용한 데이터분석 기초 기말 과제 · 4인 팀',badge:'',title:'VIX 공포지수로 산업별 주가를 예측할 수 있을까',
   desc:'2005~2026년 VIX와 산업별 ETF 5종 데이터로 위기 이후 수익률 패턴을 분석하고, 2026년 3월 사건의 실제 수익률과 비교했습니다. 결과는 가설 기각이었고, 왜 틀렸는지를 정리했습니다.',
   pts:['yfinance · pandas · matplotlib으로 수집과 시각화','상관계수가 최대 0.197로 낮고 위기 유형마다 패턴이 달라 보편 모델로는 한계'],
-  role:'4인 팀의 팀원으로 참여했습니다. 가설이 틀린 결과를 숨기지 않고 이유를 정리한 경험이, 이후 BA 경진대회에서 가설을 고쳐 가며 분석하는 방식으로 이어졌습니다.',links:[]},
+  role:'4인 팀의 팀원으로 참여했습니다. 가설이 틀린 결과를 숨기지 않고 이유를 정리한 경험이, 이후 BA 경진대회에서 가설을 고쳐 가며 분석하는 방식으로 이어졌습니다.',links:[['발표 자료','files/VIX_발표자료.pdf']]},
  {when:'2026.06 · 카카오 FIN:NECT 챌린지',badge:'',title:'AI로 프로젝트 팀(TFT) 조합을 추천하는 조직 운영 시스템',
   desc:'직무·연차 중심의 HR 데이터로는 "누구와 함께 일할 때 성과가 나는가"를 알 수 없다는 문제에서 출발해, 흩어진 역량 데이터를 구조화하고 협업 병목을 미리 보여주는 시스템을 기획했습니다.',
   pts:['문제 정의부터 기대효과, 개발 로드맵까지 기획','민감한 HR 데이터를 위해 사내 구동형 오픈소스 LLM 구조 제안'],
-  role:'기획에 참여해 문제 정의와 기대효과 분석을 맡았습니다.',links:[]}
+  role:'기획에 참여해 문제 정의와 기대효과 분석을 맡았습니다.',links:[['기획서','files/FINNECT_기획서.pdf']]}
 ];
 document.getElementById('cards').innerHTML=projects.map(p=>`<article class="card">${p.badge?`<span class="badge">${esc(p.badge)}</span>`:''}<div class="when">${esc(p.when)}</div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><ul>${p.pts.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="role"><b>내 역할</b> ${esc(p.role)}</div>${p.links.length?`<div class="btns">${p.links.map(([t,h])=>`<a class="btn" href="${esc(h)}">${esc(t)}</a>`).join('')}</div>`:''}</article>`).join('');
 const skills=[
@@ -232,8 +233,10 @@ document.getElementById('skillrows').innerHTML=skills.map(([n,l,w])=>`<tr><td da
 const focus=[['SQL',2,'배우는 중'],['통계',2,'배우는 중'],['Python',1,'기초'],['문제 정의·기획',3,'실전'],['협업',3,'실전']];
 document.getElementById('lvl').innerHTML=focus.map(([n,l,t])=>`<div><span>${esc(n)}</span><small>${esc(t)}</small><span class="seg">${[1,2,3].map(k=>`<i class="${k<=l?'f':''}"></i>`).join('')}</span></div>`).join('');
 const links=[...document.querySelectorAll('#nav a')];
-const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}},{rootMargin:'-30% 0px -60% 0px'});
-document.querySelectorAll('main section').forEach(s=>io.observe(s));
+const secs=[...document.querySelectorAll('main section')];
+const show=()=>{const id=(location.hash||'#dashboard').slice(1);const t=secs.find(x=>x.id===id)||secs[0];
+secs.forEach(x=>x.classList.toggle('show',x===t));links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+t.id));const on=links.find(a=>a.classList.contains('on'));if(on&&innerWidth<900)on.scrollIntoView({inline:'center',block:'nearest'});window.scrollTo(0,0);};
+addEventListener('hashchange',show);show();
 }
 </script>
 </body>
