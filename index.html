@@ -3,195 +3,346 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>김재훈 성장 대시보드</title>
+<title>김재훈 · 데이터 분석가 지망</title>
+<meta name="description" content="한양대학교 ERICA 경영학부 김재훈의 성장 대시보드. 프로젝트, 분석, 역량, 오늘의 브리핑.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 차분하고 정직한 신입 데이터 분석가. 과장 없이 사실과 숫자.
-   IDEA: 개인 성장 대시보드. 내 이력을 분석 도구 화면처럼 보여준다.
-   PICTURE: 첫 화면의 KPI 카드 4개와 2026 활동 타임라인.
-   COLOUR and TYPE: 흰 카드, 연회색 바탕, 코발트 블루 하나, 초록은 성과 표시만. IBM Plex Sans KR.
-   LAYOUT: 왼쪽 고정 사이드바 + 오른쪽 섹션 스크롤. 좁은 화면에선 위쪽 가로 메뉴. */
-:root{color-scheme:light;--bg:light-dark(#f6f7f9,#0f1115);--card:light-dark(#fff,#171a20);--ink:light-dark(#1b1f24,#e9ebee);--soft:light-dark(#6b737d,#9aa2ad);--line:light-dark(#e6e8ec,#262b33);--blue:light-dark(#2457d6,#6d9bff);--tint:light-dark(#eef4ff,#1b2540);--good:light-dark(#16803c,#4ade80);--track:light-dark(#eef0f3,#252a32)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* 성장 대시보드: 내 이력을 분석 도구 화면처럼 보여준다.
+   기억에 남는 한 가지 = 첫 화면의 '2026 누적 성과' 주석 차트. 나머지는 조용하게. */
+:root{color-scheme:light;
+ --canvas:#EEF1F5;--surface:#fff;--ink:#121722;--ink2:#4F5869;--ink3:#7D8697;--line:#DCE1E9;--line2:#E8ECF2;
+ --blue:#1E4FD8;--blue-t:#E7EDFC;--blue-d:#163BA6;--gold:#B7790A;--gold-t:#FBF0D9;--good:#0E7F57;--good-t:#E2F4EC;--warn:#B4442F;
+ --r-lg:16px;--r-md:12px;--r-sm:8px;--side:248px}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
-a{color:inherit}h2{font-size:clamp(22px,2.4vw,28px);line-height:1.2;margin:0 0 6px}h3{font-size:17px;line-height:1.35;margin:0 0 8px}p{margin:0 0 10px}
-.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}.soft{color:var(--soft)}.small{font-size:14px}
-.sec{padding:0 0 8px}.sec>.hd{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--tint);color:var(--blue);text-decoration:none;font-size:15px;font-weight:600}
-.btn:hover,.btn:focus-visible{background:var(--blue);color:#fff;outline:none}
-.scroll{overflow-x:auto}html{scroll-padding-top:24px;scroll-behavior:smooth}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+h1,h2,h3{margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(24px,2.6vw,30px);line-height:1.2}
+h3{font-size:17px;line-height:1.4}
+p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--ink2)}.faint{color:var(--ink3)}.sm{font-size:14px}.xs{font-size:13px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 15px;border-radius:10px;background:var(--blue-t);color:var(--blue-d);text-decoration:none;font-size:14.5px;font-weight:600;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--blue);color:#fff}
+.btn.solid{background:var(--blue);color:#fff}.btn.solid:hover{background:var(--blue-d)}
+.btn svg{width:15px;height:15px;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <style>
-.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
-aside{position:sticky;top:0;height:100vh;background:var(--card);border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column}
-aside .nm{font-size:19px;font-weight:700}aside .rl{color:var(--soft);font-size:14px;margin:2px 0 24px}
-aside nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;font-size:15px;color:var(--soft);text-decoration:none;margin-bottom:2px}
-aside nav a:hover{color:var(--ink);background:var(--bg)}aside nav a.on{background:var(--tint);color:var(--blue);font-weight:600}
-aside .ft{margin-top:auto;font-size:13px;color:var(--soft)}
-main section{display:none}main section.show{display:block;animation:fade .25s ease-out}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-main{padding:28px clamp(16px,3vw,40px) 60px;max-width:1180px;width:100%}
-@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:sticky;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:12px 16px;border-right:0;border-bottom:1px solid var(--line);z-index:5}
-aside .rl,aside .ft{display:none}aside .nm{font-size:17px;margin-right:8px}aside nav{display:flex;overflow-x:auto;gap:2px;width:100%}aside nav a{flex:none;min-height:40px;font-size:14px}html{scroll-padding-top:110px}}
+.app{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:22px;padding:24px 16px 20px;background:var(--surface);border-right:1px solid var(--line)}
+.me{display:flex;gap:12px;align-items:center;padding:0 6px}
+.avatar{width:44px;height:44px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;flex:none}
+.me b{display:block;font-size:17px;line-height:1.25}.me span{font-size:13px;color:var(--ink2)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:11px;min-height:42px;padding:0 12px;border-radius:10px;color:var(--ink2);text-decoration:none;font-size:15px;font-weight:500}
+.nav a svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav a:hover{background:var(--canvas);color:var(--ink)}
+.nav a.on{background:var(--blue-t);color:var(--blue-d);font-weight:600}
+.nav a .cnt{margin-left:auto;font-size:12px;color:var(--ink3);font-weight:500}
+.status{margin-top:auto;padding:14px;border-radius:var(--r-md);background:var(--canvas);font-size:13px;line-height:1.5;color:var(--ink2)}
+.status b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:2px}
+.status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:6px;vertical-align:1px;font-style:normal}
+main{padding:30px clamp(16px,3.2vw,44px) 64px;max-width:1220px;width:100%}
+.view{display:none}.view.show{display:block;animation:in .28s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.vh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap;margin-bottom:20px}
+.vh p{margin-top:6px;color:var(--ink2);max-width:60ch}
+@media(max-width:920px){
+ .app{grid-template-columns:1fr}
+ .side{position:sticky;top:0;z-index:10;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}
+ .avatar{width:34px;height:34px;font-size:14px;border-radius:9px}.me span{display:none}
+ .nav{flex-direction:row;overflow-x:auto;width:100%;gap:4px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+ .nav a{flex:none;min-height:38px;font-size:14px;padding:0 12px}.nav a svg,.nav a .cnt{display:none}
+ .status{display:none}
+ main{padding-top:20px}
+}
 </style>
 <div class="app">
-<aside>
-  <div class="nm">김재훈</div>
-  <div class="rl">데이터 분석가 지망</div>
-  <nav id="nav">
-    <a href="#dashboard" class="on">대시보드</a>
-    <a href="#analysis">대표 분석</a>
-    <a href="#projects">프로젝트</a>
-    <a href="#skills">역량</a>
-    <a href="#briefing">오늘의 브리핑</a>
-    <a href="#contact">연락</a>
+<aside class="side">
+  <div class="me"><div class="avatar">재훈</div><div><b>김재훈</b><span>데이터 분석가 지망</span></div></div>
+  <nav class="nav" id="nav" aria-label="메뉴">
+    <a href="#dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>대시보드</a>
+    <a href="#analysis"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>대표 분석</a>
+    <a href="#projects"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>프로젝트<span class="cnt" id="pcount"></span></a>
+    <a href="#skills"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>역량과 계획</a>
+    <a href="#briefing"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg>오늘의 브리핑</a>
+    <a href="#contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>연락</a>
   </nav>
-  <div class="ft">2026.12 기준</div>
+  <div class="status"><b><i></i>지금 하는 일</b>SQL·통계를 원리부터 배우며 직접 분석하는 역량을 채우고 있어요.</div>
 </aside>
 <main>
-
 <style>
-.top{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:6px}
-.top h1{font-size:clamp(26px,3vw,32px);line-height:1.15;margin:0}
-.intro{color:var(--soft);margin:0 0 20px;max-width:46em}
-.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.kp small{color:var(--soft);font-size:13px}.kp b{display:block;font-size:clamp(26px,2.6vw,32px);line-height:1.15;margin:6px 0 4px;white-space:nowrap}.kp span{color:var(--good);font-size:13px}
-.row{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;margin-top:14px}
-.tl{list-style:none;margin:6px 0 0;padding:0;position:relative}
-.tl::before{content:"";position:absolute;left:4.6em;top:8px;bottom:8px;width:2px;background:var(--track)}
-.tl li{display:grid;grid-template-columns:4em minmax(0,1fr);gap:22px;padding:7px 0;position:relative;font-size:15px}
-.tl li::before{content:"";position:absolute;left:calc(4.6em - 4px);top:15px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--blue)}
-.tl li.hit::before{background:var(--blue)}.tl time{color:var(--soft);font-size:14px;white-space:nowrap;text-align:right}.tl em{font-style:normal;color:var(--good);font-size:13px;margin-left:6px;white-space:nowrap}
-.lvl{display:grid;gap:14px;margin-top:6px}.lvl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:15px}
-.lvl small{color:var(--soft);font-size:13px;text-align:right}.seg{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.seg i{height:8px;border-radius:9px;background:var(--track)}.seg i.f{background:var(--blue)}
-@media(max-width:900px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:1fr}}
+.hello h1{font-size:clamp(26px,2.9vw,34px);line-height:1.2;max-width:28ch}
+.hello p{margin-top:10px;color:var(--ink2);font-size:16.5px;max-width:58ch}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px}
+.kpi small{display:block;font-size:13px;color:var(--ink2)}
+.kpi b{display:block;font-size:clamp(26px,2.6vw,32px);line-height:1.15;margin:6px 0 4px;letter-spacing:-.02em;white-space:nowrap}
+.kpi b em{font-style:normal;font-size:.55em;color:var(--ink2);margin-left:3px;font-weight:500}
+.kpi span{font-size:13px;color:var(--good);font-weight:500}
+.kpi span.g{color:var(--gold)}
+.chart{margin-top:12px;padding:22px 22px 14px}
+.chart .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px 20px;flex-wrap:wrap}
+.chart .top p{font-size:14px;color:var(--ink2);margin-top:4px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink2)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.legend .lp::before{background:var(--blue)}.legend .la::before{background:var(--gold)}.legend .lm::before{background:#fff;border:2px solid var(--ink3);width:7px;height:7px}
+.fig{position:relative;height:300px;margin-top:10px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.evlist{display:none;list-style:none;margin:10px 0 0;padding:0;font-size:14px}
+.evlist li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line2)}
+.evlist time{color:var(--ink3)}
+.row2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.awards{display:grid;gap:10px;margin-top:14px}
+.award{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px;border-radius:var(--r-md);background:var(--gold-t);text-decoration:none}
+.award .medal{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.award .medal svg{width:24px;height:24px}
+.award b{display:block;font-size:15.5px;line-height:1.35}.award span{font-size:13px;color:var(--ink2)}
+.award em{font-style:normal;font-size:13px;font-weight:600;color:var(--gold);white-space:nowrap}
+.award:hover{outline:1px solid var(--gold)}
+.award.pend{background:var(--canvas)}.award.pend em{color:var(--ink3)}
+.lvls{display:grid;gap:14px;margin-top:14px}
+.lv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;font-size:15px}
+.lv small{font-size:13px;color:var(--ink2)}
+.seg{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.seg i{height:8px;border-radius:9px;background:var(--line2)}.seg i.f{background:var(--blue)}
+.cap{font-size:13px;color:var(--ink3);margin-top:14px}
+@media(max-width:920px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:1fr}}
+@media(max-width:640px){.fig{height:220px}.evlist{display:block}}
 </style>
-<section id="dashboard">
-  <div class="top"><h1>성장 대시보드</h1><span class="soft small">2026.12 기준</span></div>
-  <p class="intro">한양대학교 ERICA 경영학부 3학년 김재훈입니다. 문제를 먼저 정의하고 끝까지 검증하는 데이터 분석가를 준비하고 있습니다.</p>
-  <div class="kp">
-    <div class="c"><small>분석한 행동 기록</small><b>2,069만 행</b><span>BA 경진대회 출품</span></div>
-    <div class="c"><small>해커톤 본선 진출</small><b>15 / 120팀</b><span>AAC 트랙 입상</span></div>
-    <div class="c"><small>참여 프로젝트</small><b>6개</b><span>분석 2 · 기획 2 · 개발 1 · 탐구 1</span></div>
-    <div class="c"><small>TOEIC</small><b>900</b><span>컴퓨터활용능력 1급</span></div>
+<section class="view" id="dashboard">
+  <div class="hello">
+    <h1>문제를 먼저 정의하고, 끝까지 검증하는 데이터 분석가를 준비합니다</h1>
+    <p>한양대학교 ERICA 경영학부 3학년 김재훈입니다. 2026년에 편입해 기획과 개발 협업을 거쳐, 지금은 데이터를 직접 분석하는 쪽으로 방향을 잡았습니다.</p>
   </div>
-  <div class="row">
-    <div class="c"><h3>2026 활동 타임라인</h3>
-      <ol class="tl">
-        <li><time>3월</time><span>경영학부 편입</span></li>
-        <li><time>5월</time><span>멋사 아이디어톤 MELTI, PM</span></li>
-        <li><time>6월</time><span>FIN:NECT 챌린지 기획 · VIX 데이터 분석 팀 과제</span></li>
-        <li class="hit"><time>8월</time><span>멋사 14기 중앙해커톤 BLOOM<em>AAC 트랙 입상</em></span></li>
-        <li><time>9월</time><span>BDAI 데이터분석 입문반(SQL) 시작</span></li>
-        <li class="hit"><time>10~11월</time><span>애스크톤 선넘는질문<em>우수상</em></span></li>
-        <li class="hit"><time>12월</time><span>BA 경진대회 1인 출품, 블프 할인율 분석</span></li>
+  <div class="kpis">
+    <div class="kpi"><small>완성한 프로젝트</small><b class="num">6<em>개</em></b><span>2026년 3월 편입 이후</span></div>
+    <div class="kpi"><small>수상</small><b class="num">2<em>회</em></b><span class="g">해커톤 입상 · 애스크톤 우수상</span></div>
+    <div class="kpi"><small>해커톤 본선</small><b class="num">15<em>/ 120팀</em></b><span>멋사 14기 AAC 트랙</span></div>
+    <div class="kpi"><small>직접 분석한 데이터</small><b class="num">2,069<em>만 행</em></b><span>BA 경진대회</span></div>
+  </div>
+  <div class="panel chart">
+    <div class="top">
+      <div><h3>2026년, 하나씩 쌓은 결과</h3><p>완성한 프로젝트 수를 달마다 누적했습니다.</p></div>
+      <div class="legend"><span class="lp">프로젝트</span><span class="la">수상</span><span class="lm">학업 이정표</span></div>
+    </div>
+    <div class="fig"><svg id="growth" role="img" aria-label="2026년 3월 0개에서 12월 6개까지 늘어난 누적 프로젝트 수"></svg></div>
+    <ol class="evlist" id="evlist"></ol>
+  </div>
+  <div class="row2">
+    <div class="panel">
+      <h3>수상</h3>
+      <div class="awards">
+        <a class="award" href="#projects"><span class="medal"><svg viewBox="0 0 24 24" fill="none" stroke="#B7790A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M8.5 13 7 21l5-3 5 3-1.5-8"/></svg></span><div><b>멋쟁이사자처럼 14기 중앙해커톤 AAC 트랙 입상</b><span>BLOOM · 2026.08 · 120팀 중 본선 15팀</span></div><em>입상</em></a>
+        <a class="award" href="#projects"><span class="medal"><svg viewBox="0 0 24 24" fill="none" stroke="#B7790A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M8.5 13 7 21l5-3 5 3-1.5-8"/></svg></span><div><b>한양대 ERICA 애스크톤 우수상</b><span>선넘는질문 · 2026.11 · 3인 융합팀</span></div><em>우수상</em></a>
+        <a class="award pend" href="#analysis"><span class="medal"><svg viewBox="0 0 24 24" fill="none" stroke="#7D8697" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><div><b>제4회 Business Analytics 경진대회</b><span>1인 출품 · 12월 11일 서류 결과 발표</span></div><em>심사 중</em></a>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>지금 채우는 역량</h3>
+      <div class="lvls" id="lvls"></div>
+      <p class="cap">칸 3개 실전에서 써 봄 · 2개 배우는 중 · 1개 기초</p>
+    </div>
+  </div>
+</section>
+<style>
+.ana{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px}
+.qbox h3{font-size:22px;line-height:1.3;letter-spacing:-.02em}
+.qbox p{margin-top:10px;color:var(--ink2)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.facts div{border-top:2px solid var(--ink);padding-top:8px}
+.facts b{display:block;font-size:22px;line-height:1.2;white-space:nowrap}.facts span{font-size:13px;color:var(--ink2)}
+.meta{display:grid;gap:8px;font-size:14px;color:var(--ink2);margin-bottom:16px}
+.meta b{color:var(--ink);font-weight:600;margin-right:6px}
+.hyp{list-style:none;margin:14px 0 0;padding:0;position:relative}
+.hyp::before{content:"";position:absolute;left:15px;top:18px;bottom:18px;width:2px;background:var(--line)}
+.hyp li{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:0 0 18px}
+.hyp li:last-child{padding-bottom:0}
+.hyp .dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--surface);border:2px solid var(--line);position:relative;z-index:1}
+.hyp .x .dot{border-color:var(--warn);color:var(--warn)}.hyp .m .dot{border-color:var(--ink3);color:var(--ink2)}.hyp .ok .dot{border-color:var(--good);background:var(--good);color:#fff}
+.hyp b{font-size:15px}.hyp .tag{font-size:12.5px;font-weight:600;margin-left:6px}
+.hyp .x .tag{color:var(--warn)}.hyp .m .tag{color:var(--ink2)}.hyp .ok .tag{color:var(--good)}
+.hyp p{font-size:14.5px;color:var(--ink2);margin-top:3px}
+.bars{display:grid;gap:10px;margin-top:14px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:22px;background:var(--canvas);border-radius:6px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--blue);border-radius:6px}
+.bar.hl .t i{background:var(--gold)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.charts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.charts p.sub{font-size:14px;color:var(--ink2);margin-top:4px}
+.take{margin-top:14px;padding:12px 14px;border-radius:var(--r-sm);background:var(--blue-t);font-size:14.5px;color:var(--blue-d)}
+@media(max-width:920px){.ana,.charts{grid-template-columns:1fr}}
+@media(max-width:480px){.bar{grid-template-columns:6.2em minmax(0,1fr) 3em;font-size:13px}}
+</style>
+<section class="view" id="analysis">
+  <div class="vh"><div><h2>대표 분석</h2><p>제4회 Business Analytics 경진대회에 혼자 낸 분석입니다. 결론보다 가설이 바뀐 과정을 보여주는 데 집중했습니다.</p></div>
+  <a class="btn solid" href="files/BA_경진대회_발표자료.pdf" target="_blank" rel="noopener">발표 자료 열기 (PDF, 16쪽)</a></div>
+  <div class="ana">
+    <div class="panel qbox">
+      <h3>블랙프라이데이 할인율, 판매량에 따라 달라야 할까?</h3>
+      <p>뷰티 소모품 온라인 쇼핑몰의 2019년 블랙프라이데이 기록으로, 평소 판매량이 다른 상품 그룹마다 몇 % 할인해야 이익이 가장 큰지 확인했습니다.</p>
+      <div class="facts"><div><b class="num">2,069만</b><span>행동 기록(행)</span></div><div><b class="num">34,893</b><span>분석한 상품</span></div><div><b class="num">3번</b><span>고쳐 쓴 가설</span></div></div>
+      <div class="meta">
+        <div><b>데이터</b>Kaggle eCommerce Events History in Cosmetics Shop (REES46 Open CDP)</div>
+        <div><b>방법</b>판매량 그룹 × 할인 구간 비교, Welch t검정, 신뢰구간, 마진 민감도 분석</div>
+        <div><b>작업 방식</b>주제·가설·판정 기준·해석은 직접 정했고, 데이터 처리·계산·슬라이드 제작은 AI 도구(Claude)와 함께 했습니다.</div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>가설이 바뀐 과정</h3>
+      <ol class="hyp">
+        <li class="x"><span class="dot">1</span><div><b>가설 1</b><span class="tag">틀림</span><p>잘 팔리는 상품은 낮게, 안 팔리는 상품은 높게 할인하는 게 이익이다. 판매량만 보면 맞아 보였지만, 기준을 이익으로 바꾸자 대부분의 그룹에서 2~10% 할인이 가장 이익이었다.</p></div></li>
+        <li class="m"><span class="dot">2</span><div><b>가설 2</b><span class="tag">일부 수정</span><p>이익이 가장 큰 할인율은 판매량이 아니라 마진에 따라 달라진다. 1위 구간이 2위보다 확실히 나을 때만 권고하도록 판정 기준을 먼저 정하고 검정했다.</p></div></li>
+        <li class="ok"><span class="dot">3</span><div><b>가설 3</b><span class="tag">현재 결론</span><p>마진을 20%에서 81%까지 바꿔 보니 2~10% 권고가 유지되는 한계가 그룹마다 달랐다. 결론을 뒤집는 조건은 마진이다.</p></div></li>
       </ol>
     </div>
-    <div class="c"><h3>지금 채우는 역량</h3>
-      <div class="lvl" id="lvl"></div>
-      <p class="small soft" style="margin-top:14px">칸 3개 = 실전에서 써 봄 · 2개 = 배우는 중 · 1개 = 기초</p>
+  </div>
+  <div class="charts">
+    <div class="panel">
+      <h3>쇼핑몰이 실제로 건 할인율</h3>
+      <p class="sub">판매량 그룹별 할인율 중앙값 (2019 블랙프라이데이)</p>
+      <div class="bars" id="bars1"></div>
+      <p class="take">판매량과 상관없이 대체로 5~10%를 걸었고, 안 팔리는 상품일수록 조금 더 높게 걸었다.</p>
+    </div>
+    <div class="panel">
+      <h3>2~10% 할인 권고가 유지되는 마진 한계</h3>
+      <p class="sub">마진이 이 값을 넘으면 권고가 보류나 더 높은 할인 구간으로 바뀐다 (α 0.05)</p>
+      <div class="bars" id="bars2"></div>
+      <p class="take">한계가 판매량 순서대로 늘지 않는다. 판매량보다 마진이 결론을 가른다.</p>
     </div>
   </div>
 </section>
+<style>
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);font:500 14px/1 inherit;font-family:inherit;cursor:pointer}
+.chip:hover{color:var(--ink);border-color:var(--ink3)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip .n{opacity:.6;margin-left:4px}
+.plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pc{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.pc.win{border-color:#E9CF98}
+.pc .hd{padding:20px 22px 0}
+.pc .tags{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start;margin-bottom:10px}
+.tag{flex:none;white-space:nowrap;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:6px;background:var(--canvas);color:var(--ink2)}
+.tag.award{background:var(--gold-t);color:var(--gold)}
+.pc .when{font-size:13px;color:var(--ink3);margin-bottom:4px}
+.pc h3{font-size:18px}
+.pc .bd{padding:10px 22px 0;display:grid;gap:12px}
+.pc .bd>p{color:var(--ink2);font-size:15px}
+.pc ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--ink2)}.pc li{margin-bottom:4px}
+.role{font-size:14px;padding:12px 14px;border-radius:var(--r-sm);background:var(--canvas)}
+.role b{margin-right:6px}
+.notice{font-size:13.5px;line-height:1.55;padding:12px 14px;border-radius:var(--r-sm);background:#FFF7E6;border:1px solid #F1DDA9;color:#5E4710}
+.notice b{margin-right:4px}
+.pc .ft{display:flex;flex-wrap:wrap;gap:8px;padding:16px 22px 20px;margin-top:auto}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--ink2)}
+@media(max-width:920px){.plist{grid-template-columns:1fr}}
+</style>
+<section class="view" id="projects">
+  <div class="vh"><div><h2>프로젝트</h2><p>수상한 프로젝트부터 보여줍니다. 카드마다 제가 맡은 역할을 따로 적었습니다.</p></div>
+    <div class="chips" id="chips" role="group" aria-label="프로젝트 분류"></div></div>
+  <div class="plist" id="plist"></div>
+</section>
 
 <style>
-.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-.tag{font-size:13px;font-weight:600;color:var(--blue)}
-.st{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.st li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:10px;padding:14px;border-radius:10px;background:var(--bg)}
-.st b{font-size:15px}.st p{margin:2px 0 0;font-size:15px}.lb{font-size:13px;font-weight:600}.no{color:#d23b30}.ok{color:var(--good)}
-.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
-.mini div{border-top:2px solid var(--ink);padding-top:6px}.mini b{display:block;font-size:22px;white-space:nowrap}.mini span{font-size:13px;color:var(--soft)}
-@media(max-width:900px){.ba{grid-template-columns:1fr}}
+.sk{padding:6px 22px}
+.sk table{width:100%;border-collapse:collapse;font-size:15px}
+.sk th,.sk td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+.sk tr:last-child td{border-bottom:0}
+.sk th{font-size:13px;color:var(--ink3);font-weight:500}
+.sk td:first-child{font-weight:600;white-space:nowrap}
+.sk td:last-child{color:var(--ink2)}
+.pill{display:inline-block;white-space:nowrap;font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 10px}
+.p3{background:var(--blue-t);color:var(--blue-d)}.p2{background:var(--gold-t);color:var(--gold)}.p1{background:var(--canvas);color:var(--ink2)}
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:12px;position:relative}
+.road .st{padding:22px 22px 22px 0;position:relative}
+.road .st::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--line)}
+.road .st.now::before{background:var(--blue)}
+.road .st::after{content:"";position:absolute;left:0;top:-5px;width:13px;height:13px;border-radius:50%;background:var(--surface);border:3px solid var(--line)}
+.road .st.now::after{border-color:var(--blue)}
+.road h3{font-size:16px;margin-bottom:8px}
+.road ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--ink2)}.road li{margin-bottom:4px}
+.why{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.why p{font-size:15px;color:var(--ink2);margin-top:6px}
+@media(max-width:920px){.road{grid-template-columns:1fr}.road .st{padding:22px 0 18px 22px}.road .st::before{left:5px;right:auto;top:0;bottom:0;width:3px;height:auto}.road .st::after{left:0;top:22px}.why{grid-template-columns:1fr}}
+@media(max-width:600px){.sk{padding:4px 16px}.sk thead{display:none}.sk tr{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid var(--line2)}.sk td{border:0;padding:0}.sk td:first-child{white-space:normal}}
 </style>
-<section id="analysis" class="sec">
-  <div class="hd"><div><h2>대표 분석</h2><span class="soft small">제4회 Business Analytics 경진대회 · 2026.12 · 1인 출품</span></div></div>
-  <div class="ba">
-    <div class="c">
-      <span class="tag">질문</span>
-      <h3 style="font-size:21px">블랙프라이데이 할인율, 판매량에 따라 달라야 할까?</h3>
-      <p>뷰티 소모품 온라인 쇼핑몰의 2019년 블랙프라이데이 기록으로, 상품 그룹별로 몇 % 할인해야 이익이 가장 큰지 확인했습니다. 결론만이 아니라 가설을 세우고 틀린 걸 확인하고 다시 세운 과정을 순서대로 담았습니다.</p>
-      <div class="mini"><div><b>2,069만</b><span>행동 기록(행)</span></div><div><b>34,893</b><span>분석한 상품</span></div><div><b>3번</b><span>가설 수정</span></div></div>
-      <p class="small soft">데이터: Kaggle eCommerce Events History in Cosmetics Shop (REES46 Open CDP). 방법: 판매량 그룹 × 할인 구간 비교, Welch t검정, 신뢰구간, 마진 20~81% 민감도 분석.</p>
-      <p class="small soft">작업 방식: 주제·가설·판정 기준·해석은 직접 정했고, 데이터 처리와 계산, 슬라이드 제작은 AI 도구(Claude)와 함께 했습니다.</p>
-      <a class="btn" href="files/BA_경진대회_발표자료.pdf" target="_blank" rel="noopener">발표 자료 보기 (PDF)</a>
-    </div>
-    <div class="c">
-      <span class="tag">가설이 바뀐 과정</span>
-      <ol class="st" style="margin-top:10px">
-        <li><b>가설 1</b><div><span class="lb no">틀림</span><p>잘 팔리는 상품은 낮게, 안 팔리는 상품은 높게 할인하는 게 이익이다. 판매량만 보면 맞아 보였지만, 기준을 이익으로 바꾸자 대부분의 그룹에서 2~10% 할인이 가장 이익이었다.</p></div></li>
-        <li><b>가설 2</b><div><span class="lb">일부 수정</span><p>이익이 가장 큰 할인율은 판매량이 아니라 마진에 따라 달라진다. 1위 구간이 2위보다 확실히 나을 때만 권고하도록 판정 기준을 미리 정하고 검정했다.</p></div></li>
-        <li><b>가설 3</b><div><span class="lb ok">현재 결론</span><p>마진을 20%에서 81%까지 바꿔 보니, 2~10% 권고가 유지되는 한계가 그룹마다 달랐다(37~51%). 결론을 뒤집는 조건은 마진이다.</p></div></li>
-      </ol>
-    </div>
+<section class="view" id="skills">
+  <div class="vh"><div><h2>역량과 계획</h2><p>분석의 앞단(문제 정의)과 뒷단(전달·협업)은 실전에서 해 봤고, 가운데(직접 분석하는 손)는 지금 채우는 중입니다.</p></div></div>
+  <div class="panel sk"><table><thead><tr><th>역량</th><th>단계</th><th>근거</th></tr></thead><tbody id="skillrows"></tbody></table></div>
+  <div class="why">
+    <div class="panel"><h3>왜 데이터 분석인가</h3><p>기획과 개발 협업을 하며 데이터를 다루는 서비스는 만들어 봤지만, 데이터를 직접 분석해 본 적은 없다는 걸 알게 됐습니다. 결과를 그대로 믿지 않고 "이게 맞나"를 다시 묻는 습관을 분석에서 가장 살릴 수 있다고 봤습니다.</p></div>
+    <div class="panel"><h3>일하는 방식</h3><p>모르는 건 인정하고 도구를 빌리되, 결과는 직접 띄워 보고 확인합니다. BLOOM에서는 AI로 만든 화면을 하나하나 검증했고, BA 분석에서는 판정 기준을 검정 전에 먼저 적어 두었습니다.</p></div>
+  </div>
+  <div class="road">
+    <div class="st now"><h3>~2027년 상반기</h3><ul><li>SQLD 재응시, 자격 취득</li><li>BDAI 데이터분석 입문반 수료</li><li>공개 데이터 SQL 분석 프로젝트, GitHub 공개</li><li>산업경영공학 다전공 신청</li></ul></div>
+    <div class="st"><h3>~2027년 하반기</h3><ul><li>여름방학 단기 현장실습</li><li>BOAZ 데이터시각화 부문 재지원, Tableau 실습</li><li>ADsP 취득</li></ul></div>
+    <div class="st"><h3>2028년 이후</h3><ul><li>졸업</li><li>실무 데이터로 분석 경험 쌓기</li><li>경영 문제를 데이터로 푸는 분석가로 성장</li></ul></div>
   </div>
 </section>
-
 <style>
-.pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.pc{display:flex;flex-direction:column}.pc .when{font-size:13px;color:var(--soft);margin-bottom:4px}
-.pc ul{margin:4px 0 0;padding-left:18px;font-size:15px}.pc li{margin-bottom:3px}
-.role{font-size:14px;margin-top:12px;padding:12px;border-radius:10px;background:var(--bg)}
-.badge{align-self:flex-start;font-size:13px;font-weight:600;color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent);border-radius:6px;padding:2px 8px;margin-bottom:8px}
-.note{margin-top:12px;padding:12px 14px;border-radius:10px;border:1px solid light-dark(#f1d48a,#5a4a1e);background:light-dark(#fff8e6,#2a2414);font-size:14px;line-height:1.55}.note::before{content:"안내 ";font-weight:700}
-.pc .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:14px}
-@media(max-width:900px){.pg{grid-template-columns:1fr}}
+.bf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.bf h3{margin-bottom:6px}
+.mk{font-size:15px;padding:10px 12px;border-radius:var(--r-sm);background:var(--canvas);margin:8px 0 4px}
+.it{padding:12px 0;border-bottom:1px solid var(--line2);font-size:14.5px;color:var(--ink2)}
+.it:last-child{border-bottom:0}
+.it b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.it a{color:var(--blue-d);font-size:13px;margin-left:6px}
+.ph{color:var(--ink3)}
+.bmeta{font-size:13px;color:var(--ink3);margin-top:12px}
+.datechip{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--blue-t);color:var(--blue-d);vertical-align:4px;margin-left:8px}
+@media(max-width:920px){.bf{grid-template-columns:1fr}}
 </style>
-<section id="projects" class="sec">
-  <div class="hd"><div><h2>프로젝트</h2><span class="soft small">카드마다 제가 맡은 역할을 따로 적었습니다.</span></div></div>
-  <div class="pg" id="cards"></div>
-</section>
-
-<style>
-table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:13px;color:var(--soft);font-weight:600}td:first-child{font-weight:600;white-space:nowrap}
-.pill{display:inline-block;white-space:nowrap;font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px}.p3{background:var(--tint);color:var(--blue)}.p2{background:color-mix(in srgb,#d9a21b 18%,transparent);color:light-dark(#8a6100,#f0c35a)}.p1{background:var(--track);color:var(--soft)}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--soft);font-weight:400;font-size:13px}}
-.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}.plan ul{margin:0;padding-left:18px;font-size:15px}.plan li{margin-bottom:4px}
-@media(max-width:900px){.plan{grid-template-columns:1fr}}
-</style>
-<section id="skills" class="sec">
-  <div class="hd"><div><h2>역량</h2><span class="soft small">분석의 앞단(문제 정의)과 뒷단(전달·협업)은 실전에서 해 봤고, 가운데(직접 분석)는 지금 채우는 중입니다.</span></div></div>
-  <div class="c scroll"><table class="stack"><thead><tr><th>역량</th><th>단계</th><th>근거</th></tr></thead><tbody id="skillrows"></tbody></table></div>
-  <div class="plan">
-    <div class="c"><h3>~2027년 상반기</h3><ul><li>SQLD 재응시, 자격 취득</li><li>BDAI 데이터분석 입문반 수료</li><li>공개 데이터 SQL 분석 프로젝트, GitHub 공개</li><li>산업경영공학 다전공 신청</li></ul></div>
-    <div class="c"><h3>~2027년 하반기</h3><ul><li>여름방학 단기 현장실습</li><li>BOAZ 데이터시각화 부문 재지원, Tableau 실습</li><li>ADsP 취득</li></ul></div>
-    <div class="c"><h3>2028년 이후</h3><ul><li>졸업</li><li>실무 데이터로 분석 경험 쌓기</li><li>경영 문제를 데이터로 푸는 분석가로 성장</li></ul></div>
+<section class="view" id="briefing">
+  <div class="vh"><div><h2>오늘의 브리핑<span class="datechip" id="bfdate">불러오는 중</span></h2><p>매일 아침 밤사이 해외·국내 소식을 AI가 웹에서 찾아 정리해 이 자리에 올립니다.</p></div></div>
+  <div class="bf" id="bfbody">
+    <div class="panel"><h3>밤사이 해외</h3><div class="it ph">미국 증시 마감과 환율 흐름</div><div class="it ph">주요 해외 뉴스 3~5개</div></div>
+    <div class="panel"><h3>국내</h3><div class="it ph">주요 국내 뉴스 3~5개</div><div class="it ph">오늘 시장과 일상에 영향을 줄 포인트</div></div>
   </div>
+  <p class="bmeta">매일 07:43 예약 실행 → 웹 검색 → AI(Claude) 요약 → 이 페이지 자동 갱신 · <a href="briefing/archive.json" target="_blank" rel="noopener">지난 브리핑 (최근 30일, JSON)</a></p>
 </section>
 
 <style>
-.bf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-.bf .it a{color:var(--blue);font-size:13px;margin-left:4px}.bf .it b{display:block;font-size:15px}.bf .mk{font-size:15px;padding:4px 0 10px;border-bottom:1px solid var(--line)}
-.bf .it{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.bf .it:last-child{border:0}
-.sample{display:inline-block;font-size:12px;color:var(--soft);border:1px dashed var(--line);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
-@media(max-width:900px){.bf{grid-template-columns:1fr}}
+.ct{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+.ct .big{font-size:clamp(22px,2.6vw,30px);font-weight:700;letter-spacing:-.02em;margin:10px 0 16px;overflow-wrap:anywhere}
+.ct .acts{display:flex;gap:8px;flex-wrap:wrap}
+.links{display:grid;gap:0}
+.links a{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--line2);text-decoration:none;font-size:15px}
+.links a:last-child{border-bottom:0}
+.links a span{color:var(--ink3);font-size:14px}
+.links a:hover b{color:var(--blue-d)}
+.toast{font-size:13px;color:var(--good);margin-top:10px;min-height:1.2em}
+@media(max-width:920px){.ct{grid-template-columns:1fr}}
 </style>
-<section id="briefing" class="sec">
-  <div class="hd"><div><h2>오늘의 브리핑 <span class="sample" id="bfdate">불러오는 중</span></h2><span class="soft small">매일 아침 밤사이 해외·국내 소식을 AI가 웹에서 찾아 정리해 이 자리에 올립니다.</span></div></div>
-  <div id="bfbody"><div class="bf">
-    <div class="c"><h3>밤사이 해외</h3><div class="it soft">미국 증시 마감 · 환율 흐름</div><div class="it soft">주요 해외 뉴스 3~5개</div></div>
-    <div class="c"><h3>국내 · 오늘 포인트</h3><div class="it soft">주요 국내 뉴스 3~5개</div><div class="it soft">오늘 시장과 일상에 영향 줄 포인트</div></div>
-  </div></div>
-  <p class="small soft" style="margin-top:10px">구조: 매일 07:43 예약 실행 → 웹 검색 → AI(Claude) 요약 → 이 페이지 자동 갱신 · <a href="briefing/archive.json" target="_blank" rel="noopener">지난 브리핑 목록</a></p>
-</section>
-
-<style>
-.ct{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
-</style>
-<section id="contact" class="sec">
-  <div class="c ct"><div><h2>연락</h2><p class="soft" style="margin:0">이메일 kjaehun@hanyang.ac.kr</p></div><span class="small soft">© 2026 김재훈</span></div>
+<section class="view" id="contact">
+  <div class="vh"><div><h2>연락</h2><p>프로젝트, 스터디, 인턴·현장실습 관련 연락 모두 반갑습니다.</p></div></div>
+  <div class="ct">
+    <div class="panel"><span class="muted sm">이메일</span><div class="big">kjaehun@hanyang.ac.kr</div>
+      <div class="acts"><button class="btn solid" id="copy" type="button">이메일 주소 복사</button><a class="btn" href="mailto:kjaehun@hanyang.ac.kr">메일 앱으로 쓰기</a></div>
+      <div class="toast" id="toast" aria-live="polite"></div></div>
+    <div class="panel links">
+      <a href="https://github.com/kjaehun-hyu" target="_blank" rel="noopener"><b>GitHub</b><span>kjaehun-hyu</span></a>
+      <a href="#projects"><b>프로젝트 보기</b><span>6개</span></a>
+      <a href="#analysis"><b>대표 분석 보기</b><span>BA 경진대회</span></a>
+    </div>
+  </div>
+  <p class="cap" style="margin-top:20px">© 2026 김재훈 · 이 사이트는 GitHub Pages로 운영합니다.</p>
 </section>
 
 </main>
 </div>
 <script>
 {
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
 const projects=[
  {when:'2026.08 · 멋쟁이사자처럼 14기 중앙해커톤 · 6인 팀 · 약 3주',badge:'AAC 트랙 입상',title:'BLOOM: 산후 회복기 여성을 위한 AI 웰니스 앱',
   desc:'출산 후 6~24개월 여성의 식단·컨디션·체중·피부 기록을 한곳에 모으고, AI가 맞춤 관리 가이드를 주는 앱. 트랙 약 120팀 중 15팀이 오른 본선에 진출해 입상했습니다.',
@@ -233,22 +384,60 @@ const skills=[
  ['엑셀',3,'컴퓨터활용능력 1급'],
  ['시각화 툴(Tableau)',1,'BOAZ 재지원과 함께 실습 계획']
 ];
-document.getElementById('cards').innerHTML=projects.map(p=>`<article class="c pc">${p.badge?`<span class="badge">${esc(p.badge)}</span>`:''}<div class="when">${esc(p.when)}</div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><ul>${p.pts.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="role"><b>내 역할</b> ${esc(p.role)}</div>${p.note?`<div class="note">${esc(p.note)}</div>`:''}${p.links.length?`<div class="btns">${p.links.map(([t,h])=>`<a class="btn" href="${esc(h)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div>`:''}</article>`).join('');
-const lv={3:['p3','실전에서 써 봄'],2:['p2','배우는 중'],1:['p1','계획']};
-document.getElementById('skillrows').innerHTML=skills.map(([n,l,w])=>`<tr><td data-l="역량">${esc(n)}</td><td data-l="단계"><span class="pill ${lv[l][0]}">${lv[l][1]}</span></td><td data-l="근거">${esc(w)}</td></tr>`).join('');
+const catOf=p=>p.title.startsWith('BLOOM')?['개발']:p.title.startsWith('선넘는')?['탐구']:p.title.startsWith('블랙')||p.title.startsWith('VIX')?['분석']:['기획'];
+projects.forEach(p=>{p.cats=catOf(p);if(p.badge)p.cats.unshift('수상')});
+$('pcount').textContent=projects.length;
+const ext='target="_blank" rel="noopener"';
+const card=p=>`<article class="pc${p.badge?' win':''}"><div class="hd"><div class="tags">${p.badge?`<span class="tag award">${esc(p.badge)}</span>`:''}${p.cats.filter(c=>c!=='수상').map(c=>`<span class="tag">${esc(c)}</span>`).join('')}</div><div class="when">${esc(p.when)}</div><h3>${esc(p.title)}</h3></div>
+<div class="bd"><p>${esc(p.desc)}</p><ul>${p.pts.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="role"><b>내 역할</b>${esc(p.role)}</div>${p.note?`<div class="notice"><b>데모 안내</b>${esc(p.note)}</div>`:''}</div>
+${p.links.length?`<div class="ft">${p.links.map(([t,h],i)=>`<a class="btn${i===0?' solid':''}" href="${esc(h)}" ${ext}>${esc(t)}</a>`).join('')}</div>`:''}</article>`;
+const cats=['전체','수상','분석','기획','개발'];let cur='전체';
+const drawP=()=>{const list=projects.filter(p=>cur==='전체'||p.cats.includes(cur));$('plist').innerHTML=list.length?list.map(card).join(''):'<div class="empty">이 분류의 프로젝트가 아직 없습니다.</div>';
+$('chips').innerHTML=cats.map(c=>`<button class="chip" type="button" aria-pressed="${c===cur}" data-c="${c}">${c}<span class="n">${c==='전체'?projects.length:projects.filter(p=>p.cats.includes(c)).length}</span></button>`).join('');};
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.c;drawP();});drawP();
+const lvName={3:['p3','실전에서 써 봄'],2:['p2','배우는 중'],1:['p1','계획']};
+$('skillrows').innerHTML=skills.map(([n,l,w])=>`<tr><td>${esc(n)}</td><td><span class="pill ${lvName[l][0]}">${lvName[l][1]}</span></td><td>${esc(w)}</td></tr>`).join('');
 const focus=[['SQL',2,'배우는 중'],['통계',2,'배우는 중'],['Python',1,'기초'],['문제 정의·기획',3,'실전'],['협업',3,'실전']];
-document.getElementById('lvl').innerHTML=focus.map(([n,l,t])=>`<div><span>${esc(n)}</span><small>${esc(t)}</small><span class="seg">${[1,2,3].map(k=>`<i class="${k<=l?'f':''}"></i>`).join('')}</span></div>`).join('');
-const safeUrl=u=>/^https?:\/\//.test(String(u||''))?String(u):'';
-const item=x=>`<div class="it"><b>${esc(x.title)}</b>${esc(x.summary)}${safeUrl(x.url)?`<a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.source||'출처')}</a>`:''}</div>`;
-fetch('briefing/latest.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
-document.getElementById('bfdate').textContent=d.date+' 기준';
-document.getElementById('bfbody').innerHTML=`<div class="bf"><div class="c"><h3>밤사이 해외</h3>${d.markets?`<div class="mk">${esc(d.markets)}</div>`:''}${(d.overseas||[]).map(item).join('')}</div><div class="c"><h3>국내</h3>${(d.domestic||[]).map(item).join('')}${(d.points||[]).length?`<h3 style="margin-top:14px">오늘 포인트</h3>${d.points.map(t=>`<div class="it">${esc(t)}</div>`).join('')}`:''}</div></div>`;
-}).catch(()=>{document.getElementById('bfdate').textContent='내일 아침부터 채워져요';});
-const links=[...document.querySelectorAll('#nav a')];
-const secs=[...document.querySelectorAll('main section')];
-const show=()=>{const id=(location.hash||'#dashboard').slice(1);const t=secs.find(x=>x.id===id)||secs[0];
-secs.forEach(x=>x.classList.toggle('show',x===t));links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+t.id));const on=links.find(a=>a.classList.contains('on'));if(on&&innerWidth<900)on.scrollIntoView({inline:'center',block:'nearest'});window.scrollTo(0,0);};
+$('lvls').innerHTML=focus.map(([n,l,t])=>`<div class="lv"><span>${esc(n)}</span><small>${esc(t)}</small><span class="seg">${[1,2,3].map(k=>`<i class="${k<=l?'f':''}"></i>`).join('')}</span></div>`).join('');
+const bars=(id,rows,max,hl)=>{$(id).innerHTML=rows.map(([n,v])=>`<div class="bar${n===hl?' hl':''}"><span>${esc(n)}</span><span class="t"><i style="width:${(v/max*100).toFixed(1)}%"></i></span><b>${v}%</b></div>`).join('');};
+bars('bars1',[['판매량 상위',5.6],['판매량 중위',5.8],['판매량 하위',7.3],['평소 판매 없음',7.2],['악성 재고',10.0]],12,'악성 재고');
+bars('bars2',[['판매량 중위',37],['판매량 하위',42],['판매량 상위',49],['평소 판매 없음',51]],60,'');
+// 누적 성과 차트
+const ev=[{m:3,c:0,t:'경영학부 편입',k:'m'},{m:5,c:1,t:'MELTI 기획 (PM)',k:'p'},{m:6,c:3,t:'FIN:NECT · VIX 팀 과제',k:'p'},{m:8,c:4,t:'BLOOM 해커톤 입상',k:'a'},{m:9,c:4,t:'BDAI SQL 시작',k:'m'},{m:11,c:5,t:'애스크톤 우수상',k:'a'},{m:12,c:6,t:'BA 경진대회 출품',k:'p'}];
+$('evlist').innerHTML=ev.map((e,i)=>`<li><time>${e.m}월</time><span>${i+1}. ${esc(e.t)}</span></li>`).join('');
+const svg=$('growth');
+const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const narrow=W<560;
+const L=narrow?24:34,R=narrow?10:24,T=narrow?14:58,B=28;const x=m=>L+(m-2.6)/(12.4-2.6)*(W-L-R),y=c=>T+(1-c/6)*(H-T-B);
+let g='';for(let c=0;c<=6;c+=2)g+=`<line x1="${L}" x2="${W-R}" y1="${y(c)}" y2="${y(c)}" stroke="#E8ECF2"/><text x="${L-10}" y="${y(c)+4}" font-size="12" fill="#7D8697" text-anchor="end">${c}</text>`;
+for(let m=3;m<=12;m++)g+=`<text x="${x(m)}" y="${H-8}" font-size="12" fill="#7D8697" text-anchor="middle">${narrow&&m%3?'':m+'월'}</text>`;
+let d=`M${x(2.6)} ${y(0)}`,c0=0;const steps=[[5,1],[6,3],[8,4],[11,5],[12,6]];for(const[m,c]of steps){d+=` H${x(m)} V${y(c)}`;c0=c}d+=` H${x(12.4)}`;
+const area=d+` V${y(0)} H${x(2.6)} Z`;
+g+=`<path d="${area}" fill="#1E4FD8" opacity=".07"/><path d="${d}" fill="none" stroke="#1E4FD8" stroke-width="2.5" stroke-linejoin="round"/>`;
+const lvl=[0,1,0,0,1,1,0];
+ev.forEach((e,i)=>{const px=x(e.m),py=y(e.c);const col=e.k==='a'?'#B7790A':e.k==='m'?'#7D8697':'#1E4FD8';
+ if(!narrow&&e.t.startsWith('애스크톤')){g+=`<text x="${px-14}" y="${py+5}" font-size="13" font-weight="700" fill="#8A5A05" text-anchor="end">${esc(e.t)}</text>`;}
+ else if(!narrow){const ly=Math.max(14,py-22-lvl[i]*22);const anchor=px>W-110?'end':px<L+60?'start':'middle';
+  g+=`<line x1="${px}" x2="${px}" y1="${py-8}" y2="${ly+5}" stroke="${col}" stroke-opacity=".45" stroke-dasharray="2 3"/>`;
+  g+=`<text x="${px}" y="${ly}" font-size="13" font-weight="${e.k==='a'?700:500}" fill="${e.k==='a'?'#8A5A05':'#2B3240'}" text-anchor="${anchor}">${esc(e.t)}</text>`;}
+ g+=e.k==='m'?`<circle cx="${px}" cy="${py}" r="5.5" fill="#fff" stroke="${col}" stroke-width="2"/>`:`<circle cx="${px}" cy="${py}" r="${e.k==='a'?8:6}" fill="${col}" stroke="#fff" stroke-width="2.5"/>`;
+ if(narrow)g+=`<text x="${px}" y="${py-12}" font-size="11" font-weight="700" fill="${col}" text-anchor="middle">${i+1}</text>`;});
+svg.innerHTML=g;};
+new ResizeObserver(draw).observe(svg);
+// 화면 전환
+const links=[...document.querySelectorAll('#nav a')],views=[...document.querySelectorAll('.view')];
+const show=()=>{const id=(location.hash||'#dashboard').slice(1);const t=views.find(v=>v.id===id)||views[0];
+views.forEach(v=>v.classList.toggle('show',v===t));links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+t.id));
+const on=links.find(a=>a.classList.contains('on'));if(on&&innerWidth<920){const n=$('nav');n.scrollTo({left:on.offsetLeft-n.clientWidth/2+on.clientWidth/2});}window.scrollTo(0,0);if(t.id==='dashboard')draw();};
 addEventListener('hashchange',show);show();
+// 브리핑
+const safeUrl=u=>/^https?:\/\//.test(String(u||''))?String(u):'';
+const item=x=>`<div class="it"><b>${esc(x.title)}</b>${esc(x.summary)}${safeUrl(x.url)?`<a href="${esc(safeUrl(x.url))}" ${ext}>${esc(x.source||'출처')}</a>`:''}</div>`;
+fetch('briefing/latest.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+$('bfdate').textContent=d.date+' 기준';
+$('bfbody').innerHTML=`<div class="panel"><h3>밤사이 해외</h3>${d.markets?`<div class="mk">${esc(d.markets)}</div>`:''}${(d.overseas||[]).map(item).join('')}</div><div class="panel"><h3>국내</h3>${(d.domestic||[]).map(item).join('')}${(d.points||[]).length?`<h3 style="margin-top:18px">오늘 포인트</h3>${d.points.map(t=>`<div class="it">${esc(t)}</div>`).join('')}`:''}</div>`;
+}).catch(()=>{$('bfdate').textContent='매일 아침 7시 43분 갱신';});
+// 이메일 복사
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('kjaehun@hanyang.ac.kr');$('toast').textContent='이메일 주소를 복사했어요.';}catch{$('toast').textContent='복사가 안 되면 주소를 길게 눌러 복사해 주세요.';}});
 }
 </script>
 </body>
