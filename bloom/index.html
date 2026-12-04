@@ -10,6 +10,14 @@
   </head>
   <body>
     <div id="root"></div>
+    <div id="splash" style="position:fixed;inset:0;z-index:9999;background:#fff;display:flex;justify-content:center;transition:opacity .6s ease">
+      <video id="sv" src="/bloom/assets/splash.mp4" poster="/bloom/assets/poster.jpg" muted playsinline autoplay preload="auto" style="width:100%;max-width:390px;height:100dvh;object-fit:cover"></video>
+    </div>
+    <script>(function(){var s=document.getElementById('splash'),v=document.getElementById('sv'),done=false;
+      function hide(){if(done)return;done=true;s.style.opacity='0';setTimeout(function(){s.remove()},650);}
+      try{if(sessionStorage.getItem('bloomSplash')){s.remove();return;}sessionStorage.setItem('bloomSplash','1');}catch(e){}
+      v.addEventListener('ended',hide);s.addEventListener('click',hide);setTimeout(hide,6000);
+      var p=v.play();if(p&&p.catch)p.catch(function(){setTimeout(hide,1200)});})();</script>
     <script>if(location.pathname.indexOf("/bloom")===0){history.replaceState(null,"","/"+location.search+location.hash)}</script>
   </body>
 </html>

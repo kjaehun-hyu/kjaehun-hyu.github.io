@@ -118,7 +118,7 @@ aside .rl,aside .ft{display:none}aside .nm{font-size:17px;margin-right:8px}aside
       <div class="mini"><div><b>2,069만</b><span>행동 기록(행)</span></div><div><b>34,893</b><span>분석한 상품</span></div><div><b>3번</b><span>가설 수정</span></div></div>
       <p class="small soft">데이터: Kaggle eCommerce Events History in Cosmetics Shop (REES46 Open CDP). 방법: 판매량 그룹 × 할인 구간 비교, Welch t검정, 신뢰구간, 마진 20~81% 민감도 분석.</p>
       <p class="small soft">작업 방식: 주제·가설·판정 기준·해석은 직접 정했고, 데이터 처리와 계산, 슬라이드 제작은 AI 도구(Claude)와 함께 했습니다.</p>
-      <a class="btn" href="files/BA_경진대회_발표자료.pdf">발표 자료 보기 (PDF)</a>
+      <a class="btn" href="files/BA_경진대회_발표자료.pdf" target="_blank" rel="noopener">발표 자료 보기 (PDF)</a>
     </div>
     <div class="c">
       <span class="tag">가설이 바뀐 과정</span>
@@ -227,7 +227,7 @@ const skills=[
  ['엑셀',3,'컴퓨터활용능력 1급'],
  ['시각화 툴(Tableau)',1,'BOAZ 재지원과 함께 실습 계획']
 ];
-document.getElementById('cards').innerHTML=projects.map(p=>`<article class="c pc">${p.badge?`<span class="badge">${esc(p.badge)}</span>`:''}<div class="when">${esc(p.when)}</div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><ul>${p.pts.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="role"><b>내 역할</b> ${esc(p.role)}</div>${p.note?`<div class="note">${esc(p.note)}</div>`:''}${p.links.length?`<div class="btns">${p.links.map(([t,h])=>`<a class="btn" href="${esc(h)}">${esc(t)}</a>`).join('')}</div>`:''}</article>`).join('');
+document.getElementById('cards').innerHTML=projects.map(p=>`<article class="c pc">${p.badge?`<span class="badge">${esc(p.badge)}</span>`:''}<div class="when">${esc(p.when)}</div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><ul>${p.pts.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="role"><b>내 역할</b> ${esc(p.role)}</div>${p.note?`<div class="note">${esc(p.note)}</div>`:''}${p.links.length?`<div class="btns">${p.links.map(([t,h])=>`<a class="btn" href="${esc(h)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div>`:''}</article>`).join('');
 const lv={3:['p3','실전에서 써 봄'],2:['p2','배우는 중'],1:['p1','계획']};
 document.getElementById('skillrows').innerHTML=skills.map(([n,l,w])=>`<tr><td data-l="역량">${esc(n)}</td><td data-l="단계"><span class="pill ${lv[l][0]}">${lv[l][1]}</span></td><td data-l="근거">${esc(w)}</td></tr>`).join('');
 const focus=[['SQL',2,'배우는 중'],['통계',2,'배우는 중'],['Python',1,'기초'],['문제 정의·기획',3,'실전'],['협업',3,'실전']];
