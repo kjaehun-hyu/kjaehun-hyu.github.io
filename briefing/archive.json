@@ -1,1 +1,63 @@
-[]
+[
+  {
+    "date": "2026-12-05",
+    "generatedAt": "2026-12-05T12:05:00+09:00",
+    "markets": "4일(현지시간) 미국 증시는 AI 매도세에 일제히 내렸다. S&P 500은 1.47%, 나스닥은 2.37%, 다우는 0.77% 하락했다. 원·달러 환율은 4일 서울 외환시장에서 1,322.7원에 마감했다.",
+    "overseas": [
+      {
+        "title": "오픈AI 매출 목표 미달 보도에 AI주 급락",
+        "summary": "오픈AI의 11월 말 연환산 매출이 약 500억달러로 내부 목표보다 20%가량 낮았다는 보도가 나왔다. 엔비디아는 7.81%, AMD는 7% 넘게 떨어졌다.",
+        "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-november-jobs-report-140951828.html",
+        "source": "Yahoo Finance"
+      },
+      {
+        "title": "미국 11월 고용 6천 명 감소",
+        "summary": "11월 비농업 일자리가 예상(9만 명 증가)과 달리 6천 명 줄었다. 다음 주 연준 회의를 앞두고 금리 경로를 두고 해석이 엇갈리고 있다.",
+        "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-november-jobs-report-140951828.html",
+        "source": "Yahoo Finance"
+      },
+      {
+        "title": "비트코인, 약 2년 만에 5만 달러 아래로",
+        "summary": "비트코인이 장중 약 4만8천 달러까지 밀렸다. 2025년 10월 고점(12만6천 달러 이상) 대비 60% 안팎 떨어진 수준이다.",
+        "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-november-jobs-report-140951828.html",
+        "source": "Yahoo Finance"
+      },
+      {
+        "title": "마이크로소프트, 직원 약 6만 명에 희망퇴직 제안",
+        "summary": "전체 인력의 4분의 1이 넘는 규모로, 윈도·엑스박스·코파일럿 조직이 포함됐다. 미국 신청 마감은 12월 9일이고 회사는 수락률이 5% 미만일 것으로 본다.",
+        "url": "https://killtheai.com/news/top-10-ai-news-today-december-4-2026/",
+        "source": "KillTheAI (CNBC 인용)"
+      }
+    ],
+    "domestic": [
+      {
+        "title": "코스피 5% 급락, 5,241로 마감",
+        "summary": "4일 코스피는 5.01%, 코스닥은 5.92% 떨어졌고 두 시장 모두 매도 사이드카가 발동됐다. 반도체·2차전지 대형주에 매도가 몰렸고 외국인은 9,579억원을 순매도했다.",
+        "url": "https://www.seoul.co.kr/news/economy/securities/2026/12/04/20261204500201",
+        "source": "서울신문"
+      },
+      {
+        "title": "한국 수출, 세계 네 번째로 연간 1조달러 돌파",
+        "summary": "11월 수출은 1,216억달러로 월간 역대 최대였고 1~11월 누적은 1조518억달러다. 반도체 수출이 630억달러로 전체의 절반이 넘었다.",
+        "url": "https://www.newsworks.co.kr/news/articleView.html?idxno=905432",
+        "source": "뉴스웍스"
+      },
+      {
+        "title": "SK하이닉스, 미국 뉴욕 낸드공장 계획 철회 보도",
+        "summary": "자회사 솔리다임이 추진하던 450억달러 규모 뉴욕주 낸드 공장 2곳 계획을 접었다는 로이터 보도가 나왔다. 관세 압박과 중국 다롄 공장 장비 수출허가 지연이 배경으로 꼽혔고, 회사는 확정된 계획은 없다고 밝혔다.",
+        "url": "https://supple.kr/news/cmx9l6kvzi858dgw0c8k11uyc",
+        "source": "이투데이(서플 전재)"
+      },
+      {
+        "title": "다음 주 3분기 GDP 잠정치·미국 금리 결정",
+        "summary": "9일 한국은행이 3분기 GDP 잠정치(속보치 1.0%)를 내고, 10일(한국시간)에는 미국 연준이 금리를 결정한다. 같은 날 통계 당국의 2025~2075년 장래인구추계도 나온다.",
+        "url": "https://supple.kr/news/cmx9lwcjqkcfgdgw0b3gvypo6",
+        "source": "연합뉴스(서플 전재)"
+      }
+    ],
+    "points": [
+      "미국 기술주가 금요일 밤 크게 빠져 월요일 국내 반도체주에 추가 부담이 될 수 있다.",
+      "10일 연준 금리 결정 전까지 환율과 증시 변동성이 커질 수 있다."
+    ]
+  }
+]
