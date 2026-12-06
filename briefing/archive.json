@@ -1,5 +1,66 @@
 [
   {
+    "date": "2026-12-07",
+    "generatedAt": "2026-12-07T07:50:00+09:00",
+    "markets": "주말이라 밤사이 미국 증시는 열리지 않았다. 마지막 거래일인 4일(현지시간) S&P 500은 1.47%, 나스닥은 2.37%, 다우는 0.77%(396.08포인트) 내렸다. 원·달러 환율은 4일 1,322.7원으로 마감해 1.4원 올랐고, 이번 주 예상 범위는 1,320~1,350원이다.",
+    "overseas": [
+      {
+        "title": "연준, 9일 금리 0.25%p 인상 유력",
+        "summary": "이번 주 올해 마지막 FOMC에서 0.25%p 인상 확률이 94.6%로 반영됐다. 10일에는 미국 11월 소비자물가가 나온다.",
+        "url": "https://www.kitco.com/news/off-the-wire/2026-12-04/wall-st-week-ahead-fed-interest-rate-outlook-set-test-us-stock-markets",
+        "source": "Reuters(Kitco)"
+      },
+      {
+        "title": "미국 11월 일자리 6천 개 감소",
+        "summary": "비농업 일자리가 예상(8만6천 개 증가)과 달리 6천 개 줄었다. 실업률은 4.0%로 소폭 내려갔다.",
+        "url": "https://english.aawsat.com/node/5349056",
+        "source": "Asharq Al-Awsat"
+      },
+      {
+        "title": "오픈AI 매출 정체 보도에 AI주 급락",
+        "summary": "오픈AI의 11월 연환산 매출이 약 500억 달러로 내부 목표보다 20% 가까이 낮다는 보도가 나왔다. 엔비디아는 8% 가까이, 코어위브는 12% 떨어졌다.",
+        "url": "https://siliconangle.com/2026/12/04/nvidia-openai-earnings-revelations-send-tech-stocks-lower/",
+        "source": "SiliconANGLE"
+      },
+      {
+        "title": "영국 MI6 국장, AI 무기화 위험 경고",
+        "summary": "도하 포럼에서 사이버 혼란이 길게 이어질 것이라고 경고했다. AI 모델은 출시 전 독립 검증을 받아야 한다고 요구했다.",
+        "url": "https://www.euronews.com/2026/12/05/uk-spy-chief-describes-a-new-era-of-unpeace-in-rare-speech-at-doha-forum",
+        "source": "Euronews"
+      }
+    ],
+    "domestic": [
+      {
+        "title": "코스피 5% 급락, 삼성전자·SK하이닉스 6%대 하락",
+        "summary": "4일 코스피는 5.01% 떨어진 5,241.55로 마감했고 외국인은 9,579억 원어치를 팔았다. 오픈AI 매출 정체 보도와 엔비디아 악재가 겹쳤다.",
+        "url": "https://www.segye.com/newsView/20261207500858",
+        "source": "세계일보"
+      },
+      {
+        "title": "AI 쓰는 기업 43.7% \"청년·신입 채용 줄 것\"",
+        "summary": "경총 조사에서 대기업은 49.5%가 신입 채용 감소를 예상했고, 사무직 수요 감소 전망이 67.2%로 가장 컸다. 90.1%는 채용에 AI 역량을 반영하거나 검토 중이다.",
+        "url": "https://www.labortoday.co.kr/news/articleView.html?idxno=238099",
+        "source": "매일노동뉴스"
+      },
+      {
+        "title": "서울 집값 95주 만에 하락, 전셋값은 상승",
+        "summary": "11월 다섯째 주 서울 아파트 매매가가 0.01% 내려 95주 만에 떨어졌다. 반면 전셋값은 계속 올라 무주택자 부담이 커졌다.",
+        "url": "https://www.asiatoday.co.kr/kn/view.php?key=20261206010002130",
+        "source": "아시아투데이"
+      },
+      {
+        "title": "내년 초 강남 재건축 이주 6천 가구",
+        "summary": "개포주공 6·7단지(1,960가구)가 내년 2월 이주를 시작한다. 송파구 전셋값은 올해 10.42% 올랐다.",
+        "url": "https://www.fnnews.com/news/202612061817335303",
+        "source": "파이낸셜뉴스"
+      }
+    ],
+    "points": [
+      "지난 금요일 미국 AI주 급락과 코스피 5% 하락 뒤 오늘 반도체주가 어떻게 움직일지가 관심이다.",
+      "미국 FOMC 결과는 한국 시간 10일 새벽 4시에 나오고, 0.25%p 인상이 유력하다."
+    ]
+  },
+  {
     "date": "2026-12-06",
     "generatedAt": "2026-12-06T07:55:00+09:00",
     "markets": "4일(현지시간, 금요일) 미국 증시는 AI주 급락에 일제히 내렸다. S&P 500은 1.47%, 나스닥은 2.37%, 다우는 0.77% 하락했다. 원·달러 환율은 4일 오후 3시 30분 기준 1,322.7원으로 전 거래일보다 1.4원 올랐고, 주말이라 외환·증시 거래는 쉬었다.",
