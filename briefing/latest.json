@@ -1,67 +1,67 @@
 {
-  "date": "2026-12-08",
-  "generatedAt": "2026-12-08T07:55:00+09:00",
-  "markets": "7일(현지시간) 뉴욕증시는 AI·반도체 매도세에 일제히 내렸다. S&P 500은 1.02%, 나스닥은 1.49%, 다우는 0.67%(340.18포인트) 하락했고 필라델피아 반도체지수는 3.96% 떨어졌다. 원·달러 환율은 7일 서울에서 8.3원 내린 1,314.4원으로 마감했다.",
+  "date": "2026-12-09",
+  "generatedAt": "2026-12-09T08:05:00+09:00",
+  "markets": "8일(현지시간) 뉴욕증시는 소프트웨어주 반등에 힘입어 S&P 500 0.48%, 나스닥 0.84%, 다우 0.63% 올랐다. 원·달러 환율은 8일 서울에서 FOMC 경계감에 5.8원 오른 1,320.2원으로 마감했다.",
   "overseas": [
     {
-      "title": "테슬라·스페이스X 합병 협상 결렬, 테슬라 10%대 급락",
-      "summary": "두 회사의 합병 논의가 끝났다는 소식에 테슬라 주가가 7일 10% 넘게 떨어졌다. 뉴욕 3대 지수도 함께 밀렸다.",
-      "url": "https://news.jkn.co.kr/post/1150395",
-      "source": "재경일보"
+      "title": "연준, 오늘 금리 결정… 0.25%p 인상 유력",
+      "summary": "시장은 연준이 기준금리를 3.75~4.00%에서 4.00~4.25%로 올릴 가능성을 약 95%로 보고 있다. 결과는 한국 시간 10일 새벽에 나온다.",
+      "url": "https://vistapglobal.com/wall-street-closes-higher-as-tech-rebounds-ahead-of-wednesdays-fed-decision-daily-market-summary-for-tuesday-december-8-2026-amzn-ant-bug-eprx-gs-googl-modd-nvda-okta-panw-sail-ser/",
+      "source": "Vista Global"
     },
     {
-      "title": "연준 FOMC 시작, 0.25%p 인상 전망 우세",
-      "summary": "이코노미스트 조사에서 이번 회의 0.25%p 인상 확률은 84%, 내년 1월 추가 인상 확률은 71%로 나왔다. 회의는 현지시간 8일 시작한다.",
-      "url": "https://news.jkn.co.kr/post/1149815",
-      "source": "재경일보"
+      "title": "마이크로소프트 4% 급등, 반도체주는 이틀째 약세",
+      "summary": "마이크로소프트가 약 4% 오르며 소프트웨어주 반등을 이끌었다. 반면 엔비디아는 보합권에 머물렀고 AI 우려로 칩 관련주는 약세를 이어갔다.",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html",
+      "source": "Yahoo Finance"
     },
     {
-      "title": "국제유가 사흘 연속 하락",
-      "summary": "중동 유조선 공격에도 공급 과잉 우려가 더 컸다. 브렌트유는 배럴당 89.89달러, WTI는 81.59달러로 마감했다.",
-      "url": "https://news.jkn.co.kr/post/1150396",
-      "source": "재경일보"
+      "title": "미 법무부, 엔비디아 GPU 서버 중국 우회 반출 혐의로 3명 기소",
+      "summary": "엔비디아 GPU가 탑재된 서버를 중국으로 빼돌리려 한 혐의다. 젠슨 황 CEO는 목요일 하원 위원회 비공개 자리에 출석할 예정이다.",
+      "url": "https://vistapglobal.com/wall-street-closes-higher-as-tech-rebounds-ahead-of-wednesdays-fed-decision-daily-market-summary-for-tuesday-december-8-2026-amzn-ant-bug-eprx-gs-googl-modd-nvda-okta-panw-sail-ser/",
+      "source": "Vista Global"
     },
     {
-      "title": "오픈AI·앤트로픽, 일부 인터넷 암호화 약점 공동 발표",
-      "summary": "두 회사가 각자 찾아낸 암호화 취약점을 공동 성명으로 알렸다. 새 양자내성 암호 표준에는 영향이 없고 당장 위협도 아니라고 밝혔다.",
-      "url": "https://www.axios.com/2026/12/05/openai-anthropic-odni-ai-encryption-fears",
-      "source": "Axios"
+      "title": "미 재무장관 \"이란 경제는 불황 상태\"",
+      "summary": "베선트 장관은 이란 국내총생산이 내년 3월까지 1년간 25% 줄어들 것이라고 주장했다. 국제유가는 배럴당 82달러 안팎에서 움직였다.",
+      "url": "https://vistapglobal.com/wall-street-closes-higher-as-tech-rebounds-ahead-of-wednesdays-fed-decision-daily-market-summary-for-tuesday-december-8-2026-amzn-ant-bug-eprx-gs-googl-modd-nvda-okta-panw-sail-ser/",
+      "source": "Vista Global"
+    },
+    {
+      "title": "앤트로픽, 암호 해독 악용 막는 안전장치 강화",
+      "summary": "앤트로픽은 자사 AI가 널리 쓰이는 암호를 깨는 방법 개발에 쓰이지 않도록 사용 정책을 고쳤다.",
+      "url": "https://vistapglobal.com/wall-street-closes-higher-as-tech-rebounds-ahead-of-wednesdays-fed-decision-daily-market-summary-for-tuesday-december-8-2026-amzn-ant-bug-eprx-gs-googl-modd-nvda-okta-panw-sail-ser/",
+      "source": "Vista Global"
     }
   ],
   "domestic": [
     {
-      "title": "코스피 0.34% 내린 5,223.94 마감",
-      "summary": "7일 코스피는 장 초반 1.9% 올랐다가 반도체 약세로 하락 전환했다. 외국인은 7,757억 원어치를 팔았다.",
-      "url": "https://www.fnnews.com/news/202612071559243831",
-      "source": "파이낸셜뉴스"
+      "title": "10월 경상수지 503억6천만달러 흑자",
+      "summary": "한국은행 집계로 반도체 수출이 흑자를 이끌었다. 헤드라인 기준 올해 누적 흑자는 이미 작년의 3배 수준이다.",
+      "url": "https://biz.sbs.co.kr/article/20000351441",
+      "source": "SBS Biz"
     },
     {
-      "title": "LG에너지솔루션, 사이버 공격에 전 공장 생산 중단",
-      "summary": "랜섬웨어로 의심되는 외부 공격에 국내외 생산이 모두 멈췄다. 미국 공장 7곳은 약 32시간 만에 다시 돌아갔고 나머지는 보안 점검 뒤 차례로 재가동한다.",
-      "url": "https://news.jkn.co.kr/post/1150112",
-      "source": "재경일보"
+      "title": "코스피 2% 반등, 5,328선 마감",
+      "summary": "코스피는 2% 넘게 빠진 채 출발했지만 반도체 중심 매수세로 2.00% 오른 5,328.41에 끝났다. 코스닥도 3.15% 올랐고 외국인은 1조원 넘게 팔았다.",
+      "url": "https://www.asiae.co.kr/article/2026120815500304762",
+      "source": "아시아경제"
     },
     {
-      "title": "미국, 한국산 관세 15% 안 제시",
-      "summary": "미국이 한국산 제품에 최대 15%, 협상이 진전되지 않으면 최대 25% 관세를 제시했다. 정부는 연말이나 내년 초 추가 협의를 할 계획이다.",
-      "url": "https://news.jkn.co.kr/post/1149583",
-      "source": "재경일보"
+      "title": "이 대통령, 촉법소년 연령 13세로 하향 검토 언급",
+      "summary": "형사 책임 연령을 13세로 낮추는 방안을 2~3년에 걸쳐 검토하자는 취지다.",
+      "url": "https://www.newspim.com/news/view/20261208000929",
+      "source": "뉴스핌"
     },
     {
-      "title": "내년 한국 성장률 3.9% 전망, 반도체 빼면 1.6%",
-      "summary": "한국경제연구원은 AI 반도체 수출과 설비투자 덕에 내년 3.9% 성장을 예상했다. 반도체를 제외한 성장률은 1.6%에 그친다.",
-      "url": "https://news.jkn.co.kr/post/1149038",
-      "source": "재경일보"
-    },
-    {
-      "title": "KDI \"주 52시간제는 유지, 유연근무 요건은 완화\"",
-      "summary": "KDI는 52시간제가 기업 전체에 준 영향은 크지 않았다고 분석했다. 다만 제조업 고용·매출 감소가 보여 유연근무 요건 완화를 제안했다.",
-      "url": "https://news.jkn.co.kr/post/1149157",
-      "source": "재경일보"
+      "title": "랜섬웨어 공격에 의원 136곳 피해",
+      "summary": "랜섬웨어 공격으로 의원 136곳이 피해를 입었다고 8일 보도됐다.",
+      "url": "https://www.newspim.com/news/view/20261208000929",
+      "source": "뉴스핌"
     }
   ],
   "points": [
-    "필라델피아 반도체지수가 4% 가까이 빠져 오늘 삼성전자·SK하이닉스 등 반도체주에 부담이 될 수 있다.",
-    "미국 FOMC가 시작돼 금리 인상 여부를 앞두고 환율과 외국인 수급 변동성이 커질 수 있다."
+    "한국 시간 10일 새벽 미국 금리 결정을 앞두고 오늘 환율과 코스피는 눈치 보기 장세가 될 수 있다.",
+    "인상이 확정되면 달러 강세로 환율이 더 오를 수 있어 해외 결제나 환전 계획이 있으면 미리 챙겨두는 게 낫다."
   ]
 }
