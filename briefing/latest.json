@@ -1,67 +1,73 @@
 {
-  "date": "2026-12-09",
-  "generatedAt": "2026-12-09T08:05:00+09:00",
-  "markets": "8일(현지시간) 뉴욕증시는 소프트웨어주 반등에 힘입어 S&P 500 0.48%, 나스닥 0.84%, 다우 0.63% 올랐다. 원·달러 환율은 8일 서울에서 FOMC 경계감에 5.8원 오른 1,320.2원으로 마감했다.",
+  "date": "2026-12-10",
+  "generatedAt": "2026-12-10T07:44:48+09:00",
+  "markets": "9일(현지시간) 뉴욕증시는 연준의 금리 인상 뒤 크게 흔들렸다가 거의 제자리로 마감했다. S&P 500은 0.01% 올랐고 나스닥은 0.16% 올랐으며 다우는 0.01% 내렸다. 원·달러 환율은 9일 서울에서 0.3원 내린 1,319.9원으로 마감했다.",
   "overseas": [
     {
-      "title": "연준, 오늘 금리 결정… 0.25%p 인상 유력",
-      "summary": "시장은 연준이 기준금리를 3.75~4.00%에서 4.00~4.25%로 올릴 가능성을 약 95%로 보고 있다. 결과는 한국 시간 10일 새벽에 나온다.",
-      "url": "https://vistapglobal.com/wall-street-closes-higher-as-tech-rebounds-ahead-of-wednesdays-fed-decision-daily-market-summary-for-tuesday-december-8-2026-amzn-ant-bug-eprx-gs-googl-modd-nvda-okta-panw-sail-ser/",
-      "source": "Vista Global"
+      "title": "연준, 기준금리 0.25%p 인상… 내년 두 번 더 올릴 가능성 시사",
+      "summary": "연준이 올해 마지막 회의에서 기준금리를 4.00~4.25%로 만장일치 인상했다. 점도표는 내년에 두 차례 추가 인상을 가리켰다.",
+      "url": "https://www.news2day.co.kr/article/20261209500104",
+      "source": "뉴스투데이"
     },
     {
-      "title": "마이크로소프트 4% 급등, 반도체주는 이틀째 약세",
-      "summary": "마이크로소프트가 약 4% 오르며 소프트웨어주 반등을 이끌었다. 반면 엔비디아는 보합권에 머물렀고 AI 우려로 칩 관련주는 약세를 이어갔다.",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html",
-      "source": "Yahoo Finance"
+      "title": "마이크론 11% 급등, 반도체지수 3.29% 상승",
+      "summary": "마이크론이 자사주 매입 한도를 350억 달러 넘게 늘리면서 11% 넘게 올랐다. 필라델피아 반도체지수도 3.29% 올랐고 마이크로소프트와 테슬라는 4% 안팎 내렸다.",
+      "url": "https://www.news2day.co.kr/article/20261209500104",
+      "source": "뉴스투데이"
     },
     {
-      "title": "미 법무부, 엔비디아 GPU 서버 중국 우회 반출 혐의로 3명 기소",
-      "summary": "엔비디아 GPU가 탑재된 서버를 중국으로 빼돌리려 한 혐의다. 젠슨 황 CEO는 목요일 하원 위원회 비공개 자리에 출석할 예정이다.",
-      "url": "https://vistapglobal.com/wall-street-closes-higher-as-tech-rebounds-ahead-of-wednesdays-fed-decision-daily-market-summary-for-tuesday-december-8-2026-amzn-ant-bug-eprx-gs-googl-modd-nvda-okta-panw-sail-ser/",
-      "source": "Vista Global"
+      "title": "미 하원, 임시 예산안 통과… 상원 시한은 11일",
+      "summary": "미 하원이 내년 3월 19일까지 정부 대부분을 운영하는 임시 예산안을 344대 74로 통과시켰다. 상원 처리 시한은 11일이다.",
+      "url": "https://www.news2day.co.kr/article/20261209500104",
+      "source": "뉴스투데이"
     },
     {
-      "title": "미 재무장관 \"이란 경제는 불황 상태\"",
-      "summary": "베선트 장관은 이란 국내총생산이 내년 3월까지 1년간 25% 줄어들 것이라고 주장했다. 국제유가는 배럴당 82달러 안팎에서 움직였다.",
-      "url": "https://vistapglobal.com/wall-street-closes-higher-as-tech-rebounds-ahead-of-wednesdays-fed-decision-daily-market-summary-for-tuesday-december-8-2026-amzn-ant-bug-eprx-gs-googl-modd-nvda-okta-panw-sail-ser/",
-      "source": "Vista Global"
+      "title": "루비오 국무장관, 엔비디아 AI 칩 중국 밀반출 의혹 전면 조사 요구",
+      "summary": "루비오 장관이 엔비디아 첨단 AI 칩이 중국으로 몰래 넘어갔다는 의혹에 대해 전면 조사를 요구했다.",
+      "url": "https://www.news2day.co.kr/article/20261209500104",
+      "source": "뉴스투데이"
     },
     {
-      "title": "앤트로픽, 암호 해독 악용 막는 안전장치 강화",
-      "summary": "앤트로픽은 자사 AI가 널리 쓰이는 암호를 깨는 방법 개발에 쓰이지 않도록 사용 정책을 고쳤다.",
-      "url": "https://vistapglobal.com/wall-street-closes-higher-as-tech-rebounds-ahead-of-wednesdays-fed-decision-daily-market-summary-for-tuesday-december-8-2026-amzn-ant-bug-eprx-gs-googl-modd-nvda-okta-panw-sail-ser/",
-      "source": "Vista Global"
+      "title": "일라이릴리 신약 레타트루타이드, 3상서 평균 25.7% 체중 감량",
+      "summary": "80주 임상에서 평균 25.7% 감량으로 기존 약 티르제파타이드(20.3%)보다 효과가 컸다. 회사는 내년 1분기 미국 FDA 허가 신청을 계획하고 있다.",
+      "url": "https://www.metroseoul.co.kr/article/20261209501111",
+      "source": "메트로신문"
     }
   ],
   "domestic": [
     {
-      "title": "10월 경상수지 503억6천만달러 흑자",
-      "summary": "한국은행 집계로 반도체 수출이 흑자를 이끌었다. 헤드라인 기준 올해 누적 흑자는 이미 작년의 3배 수준이다.",
-      "url": "https://biz.sbs.co.kr/article/20000351441",
-      "source": "SBS Biz"
+      "title": "3분기 성장률 1.1%로 소폭 상향",
+      "summary": "한국은행 잠정치 기준 3분기 실질 성장률이 전 분기 대비 1.1%로 속보치보다 0.1%p 올랐다. 올해 1인당 국민총소득은 4만5천 달러를 넘을 전망이다.",
+      "url": "https://www.newsworks.co.kr/news/articleView.html?idxno=906138",
+      "source": "뉴스웍스"
     },
     {
-      "title": "코스피 2% 반등, 5,328선 마감",
-      "summary": "코스피는 2% 넘게 빠진 채 출발했지만 반도체 중심 매수세로 2.00% 오른 5,328.41에 끝났다. 코스닥도 3.15% 올랐고 외국인은 1조원 넘게 팔았다.",
-      "url": "https://www.asiae.co.kr/article/2026120815500304762",
-      "source": "아시아경제"
+      "title": "코스피 1.27% 하락, 외국인 4일째 순매도",
+      "summary": "9일 코스피는 5,260.88로 마감했다. 외국인이 4거래일 연속 팔았고 삼성전자와 SK하이닉스가 각각 2.46%, 3.23% 내렸다.",
+      "url": "https://www.newsworks.co.kr/news/articleView.html?idxno=906138",
+      "source": "뉴스웍스"
     },
     {
-      "title": "이 대통령, 촉법소년 연령 13세로 하향 검토 언급",
-      "summary": "형사 책임 연령을 13세로 낮추는 방안을 2~3년에 걸쳐 검토하자는 취지다.",
-      "url": "https://www.newspim.com/news/view/20261208000929",
-      "source": "뉴스핌"
+      "title": "삼성전자, 미국 모덱서스 145억 달러에 인수",
+      "summary": "삼성전자 이사회가 미국 냉각 설비 기업 모덱서스를 약 145억 달러에 인수하기로 했다. AI 데이터센터용 냉각 사업을 노린 결정이다.",
+      "url": "https://www.newsworks.co.kr/news/articleView.html?idxno=906138",
+      "source": "뉴스웍스"
     },
     {
-      "title": "랜섬웨어 공격에 의원 136곳 피해",
-      "summary": "랜섬웨어 공격으로 의원 136곳이 피해를 입었다고 8일 보도됐다.",
-      "url": "https://www.newspim.com/news/view/20261208000929",
-      "source": "뉴스핌"
+      "title": "은행 예금 금리 줄줄이 인상",
+      "summary": "하나은행 1년 정기예금이 3.70%로 오르는 등 은행들이 예금 금리를 올리고 있다. 예금 비용이 늘면서 대출 금리도 오를 수 있다.",
+      "url": "https://www.metroseoul.co.kr/article/20261209501111",
+      "source": "메트로신문"
+    },
+    {
+      "title": "범여권 5당, 조희대 대법원장 탄핵소추안 공동 발의",
+      "summary": "더불어민주당 등 5개 정당이 9일 대법원장 탄핵소추안을 냈고 국민의힘과 개혁신당은 반대 성명을 냈다. 표결은 10~12일 사이에 이뤄질 수 있다.",
+      "url": "https://www.newsworks.co.kr/news/articleView.html?idxno=906138",
+      "source": "뉴스웍스"
     }
   ],
   "points": [
-    "한국 시간 10일 새벽 미국 금리 결정을 앞두고 오늘 환율과 코스피는 눈치 보기 장세가 될 수 있다.",
-    "인상이 확정되면 달러 강세로 환율이 더 오를 수 있어 해외 결제나 환전 계획이 있으면 미리 챙겨두는 게 낫다."
+    "연준이 금리를 올렸지만 마이크론 급등으로 반도체주가 반등해, 전날 빠진 삼성전자·SK하이닉스 흐름이 관심사다.",
+    "오늘 한국은행 금융통화위원회가 열리고, 미국 11월 소비자물가는 목요일(현지시간)에 나온다."
   ]
 }
