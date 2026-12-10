@@ -1,5 +1,72 @@
 [
   {
+    "date": "2026-12-11",
+    "generatedAt": "2026-12-11T07:51:29+09:00",
+    "markets": "10일(현지시간) 뉴욕증시는 11월 소비자물가 발표와 AI 투자 자금 우려가 겹치며 급락했다. S&P 500은 2.9% 내린 7,046.57, 나스닥은 3.0% 내린 23,334.34, 다우는 3.1%(1,586.58포인트) 내린 49,148.59로 마감했고 VIX는 26대로 뛰었다. 원·달러 환율은 10일 서울 주간 거래에서 1.3원 오른 1,321.2원으로 마감했다.",
+    "overseas": [
+      {
+        "title": "미국 11월 소비자물가 3.7% 상승, 시장은 '끈적한 물가'로 해석",
+        "summary": "11월 소비자물가는 전년 대비 3.7%, 근원물가는 2.9% 올라 예상치와 같았다. 그러나 금리 인상 직후라 추가 긴축 부담이 커졌고, 1월 추가 인상 확률이 80% 수준으로 반영됐다.",
+        "url": "https://vistapglobal.com/stock-market-today-december-10-2026-dow-falls-1587-points-as-sticky-cpi-a-hawkish-fed-and-ai-funding-worries-rattle-wall-street-aapl-ant-avgo-bmy-cat-cost-eprx-googl-modd-nvda-psky/",
+        "source": "Vista Partners"
+      },
+      {
+        "title": "엔스케일, 웨스트버지니아 AI 데이터센터 공사 중단",
+        "summary": "엔스케일이 자금 조달 지연으로 대형 컴퓨팅 단지 공사를 멈췄다. AI 인프라 자금줄에 대한 우려가 번지며 코어위브, 네비우스, 캐터필러 등 관련주가 약세를 보였다.",
+        "url": "https://eurasiabusinessnews.com/2026/12/10/stock-market-today-december-10-2026-stocks-set-to-open-lower-as-nscale-pause-rattles-ai-trade/",
+        "source": "Eurasia Business News"
+      },
+      {
+        "title": "엔비디아, 늦어진 분기보고서 제출… 내부통제 약점·당국 조사 공개",
+        "summary": "엔비디아가 연장 기한 안에 10-Q를 냈는데, 내부 재무통제의 중대한 약점과 미국 SEC·법무부 조사를 공개했다. 주가가 크게 밀리며 이날 AI주 하락을 키웠다.",
+        "url": "https://vistapglobal.com/stock-market-today-december-10-2026-dow-falls-1587-points-as-sticky-cpi-a-hawkish-fed-and-ai-funding-worries-rattle-wall-street-aapl-ant-avgo-bmy-cat-cost-eprx-googl-modd-nvda-psky/",
+        "source": "Vista Partners"
+      },
+      {
+        "title": "브로드컴, 호실적에 AI 매출 전망 상향",
+        "summary": "브로드컴은 다음 분기 매출 전망을 약 387억 달러로 제시해 시장 예상을 넘었고, 2027 회계연도 AI 매출 전망을 1,150억 달러에서 1,250억 달러로 올렸다. 급락장 속에서도 주가는 약 1.9% 올랐다.",
+        "url": "https://www.newspim.com/news/view/20261210001022",
+        "source": "뉴스핌"
+      },
+      {
+        "title": "AI 에이전트용 검색 스타트업 엑사, 5억 달러 투자 유치",
+        "summary": "엑사가 기업가치 70억 달러로 5억 달러를 투자받았다. 7개월 전 2억 5천만 달러 투자 때보다 몸값이 약 3배가 됐다.",
+        "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-10-2026/",
+        "source": "The Neuron"
+      }
+    ],
+    "domestic": [
+      {
+        "title": "코스피 1.71% 올라 5,351.09 마감, 외국인은 순매도",
+        "summary": "브로드컴 호실적에 반도체주가 올라 코스피는 장 초반 3% 넘게 뛰었다가 상승폭을 줄여 마감했다. 삼성전자는 2.47%, SK하이닉스는 3.17% 올랐고 코스닥은 1.26% 오른 733.78이었다.",
+        "url": "https://www.newspim.com/news/view/20261210001022",
+        "source": "뉴스핌"
+      },
+      {
+        "title": "내년 청년 일자리 예산 3조 5천억 원, 8천억 원 늘어",
+        "summary": "고용노동부가 2027년 청년 일자리 예산을 올해보다 8천억 원 많은 3조 5천억 원으로 잡았다. K-뉴딜 아카데미 등 지원 대상을 5만 명으로 늘리고 'AI 첫 일자리 경력 지원' 사업을 새로 추진한다.",
+        "url": "https://newerakorea.com/news/2026/12/moel-dfd583c13fe788e1",
+        "source": "뉴에라 데일리"
+      },
+      {
+        "title": "산업부, 공공기관이 국산 AI 반도체 먼저 쓴다",
+        "summary": "산업부 산하 공공기관 19곳과 연구기관 17곳이 국산 AI 반도체를 도입하고, 2030년까지 100곳으로 늘리는 계획이다. 데이터센터 같은 국가 인프라에 국산 칩 우선 구매를 넣는 법 개정도 추진한다.",
+        "url": "https://www.kjtimes.com/news/article.html?no=80683",
+        "source": "KJtimes"
+      },
+      {
+        "title": "\"SK하이닉스 이익, 비관 시나리오면 2029년 91% 감소\"",
+        "summary": "한국기업평가는 SK하이닉스 영업이익이 올해 258조 원에서 비관적 경우 2029년 23조 6천억 원까지 줄 수 있다고 봤다. 기본 시나리오도 2029년 96조 3천억 원으로 증권가 기대보다 훨씬 낮다.",
+        "url": "https://www.newspim.com/news/view/20261210000381",
+        "source": "뉴스핌"
+      }
+    ],
+    "points": [
+      "뉴욕증시 3% 안팎 급락과 엔비디아 악재로 오늘 코스피는 하락 출발이 예상되며, 5,300선을 지키는지와 외국인 매도 규모가 관건이다.",
+      "미국 추가 금리 인상 가능성으로 달러 강세가 이어지면 원·달러 환율이 더 오를 수 있다."
+    ]
+  },
+  {
     "date": "2026-12-10",
     "generatedAt": "2026-12-10T07:44:48+09:00",
     "markets": "9일(현지시간) 뉴욕증시는 연준의 금리 인상 뒤 크게 흔들렸다가 거의 제자리로 마감했다. S&P 500은 0.01% 올랐고 나스닥은 0.16% 올랐으며 다우는 0.01% 내렸다. 원·달러 환율은 9일 서울에서 0.3원 내린 1,319.9원으로 마감했다.",
