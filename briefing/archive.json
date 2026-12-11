@@ -1,5 +1,60 @@
 [
   {
+    "date": "2026-12-12",
+    "generatedAt": "2026-12-12T07:55:00+09:00",
+    "markets": "11일(현지시간) 뉴욕증시는 반도체주 반등과 유가 급락 속에 엇갈려 마감했다. S&P 500은 0.3% 오른 7,066.17, 나스닥은 1.1% 오른 23,587.96, 다우는 0.3% 내린 48,993.88을 기록했고 한 주 동안은 세 지수 모두 2.5~3.5% 빠졌다. 원·달러 환율은 11일 서울 주간 거래에서 6.5원 오른 1,327.7원으로 마감해 이틀 연속 올랐다.",
+    "overseas": [
+      {
+        "title": "이스라엘 총리 교체·미 하원 이란전 제동 결의, 국제유가 6% 급락",
+        "summary": "10일 이스라엘 의회가 가디 아이젠코트 전 참모총장이 이끄는 소수 연정을 승인하면서 네타냐후 총리가 물러났고, 같은 날 미 하원은 의회 승인 없는 대이란 전쟁을 멈추자는 결의안을 근소한 차이로 통과시켰다. 중동 긴장 완화 기대에 11일 WTI 1월물은 약 6% 내린 77달러 선에서 마감해 8월 초 이후 최저로 떨어졌다.",
+        "url": "https://boereport.com/2026/12/11/oil-falls-after-us-house-vote-to-curb-iran-war-netanyahu-ouster/",
+        "source": "Reuters(BOE Report 게재)"
+      },
+      {
+        "title": "브로드컴 8.7% 급등, 하루 만에 반도체주 반등",
+        "summary": "AI 칩 판매 전망이 좋게 나오면서 브로드컴이 8.72% 올랐고 필라델피아 반도체지수도 4.2% 뛰었다. 반면 유가 하락에 셰브론(-5.5%) 등 에너지주가 밀려 다우는 약세였다.",
+        "url": "https://www.fool.com/coverage/stock-market-today/2026/12/11/stock-market-today-dec-11-broadcom-jumps-nearly-9-as-nasdaq-bounces-but-dow-slips/",
+        "source": "The Motley Fool"
+      },
+      {
+        "title": "AI 데이터센터 자금줄 우려 여전",
+        "summary": "AI 데이터센터 업체 엔스케일이 자금 조달을 이유로 웨스트버지니아 데이터센터 공사를 멈췄고, 엔비디아도 공시에서 신생 클라우드 업체들의 자금 제약이 AI 인프라 투자를 늦출 수 있다고 경고했다. 이번 주 연준의 0.25%포인트 금리 인상과 11월 물가 3.7% 상승까지 겹쳐 주간 기준으로 증시가 크게 흔들렸다.",
+        "url": "https://vistapglobal.com/weekly-market-summary-wall-street-ends-a-turbulent-week-as-the-feds-rate-hike-ai-funding-worries-and-an-oil-plunge-dominate-friday-december-11-2026-aglt-amzn-ant-eprx-gme-googl-meta/",
+        "source": "Vista Partners"
+      },
+      {
+        "title": "구글 제미나이에 주제별 플러그인 도입",
+        "summary": "구글이 제미나이에서 @ 호출로 쓰는 업무·여행·비즈니스 분야 플러그인을 내놨다. AI 생성물 판별 도구 SynthID Detector도 C2PA 콘텐츠 인증 정보를 함께 읽도록 확장됐다.",
+        "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-11-2026/",
+        "source": "The Neuron"
+      }
+    ],
+    "domestic": [
+      {
+        "title": "코스피 5.36% 폭락, 5,064로 마감",
+        "summary": "11일 코스피는 286.77포인트 내린 5,064.32, 코스닥은 3.53% 내린 707.88로 마감했다. 외국인이 7거래일 연속 순매도하며 코스피에서만 약 2조 6,900억원을 팔았고 삼성전자(-5.89%)와 SK하이닉스(-8.12%)가 크게 빠졌다.",
+        "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283552",
+        "source": "비즈니스코리아"
+      },
+      {
+        "title": "12월 1~10일 수출 377억달러로 역대 최대",
+        "summary": "관세청 집계로 12월 초순 수출은 1년 전보다 83.4% 늘었고 무역수지는 111억달러 흑자였다. 반도체 수출이 181억달러로 243.8% 급증해 전체 수출의 48%를 차지했다.",
+        "url": "https://www.sedaily.com/article/20125504",
+        "source": "서울경제"
+      },
+      {
+        "title": "내년 취업자 17.8만명 증가 전망, 반도체 쏠림에 체감은 약할 듯",
+        "summary": "한국노동연구원은 2027년 취업자가 17만 8천명 늘고 실업률은 2.7%로 낮아질 것으로 봤다. 다만 성장이 반도체에 몰려 고용 비중이 큰 비반도체·서비스업 회복은 내년 하반기 이후에나 뚜렷해질 것으로 예상했다.",
+        "url": "https://biz.heraldcorp.com/article/10964607",
+        "source": "헤럴드경제"
+      }
+    ],
+    "points": [
+      "주말이라 국내 증시는 쉬지만, 금요일 미국 반도체주 반등과 유가 급락이 다음 주 월요일 코스피 반등의 재료가 될 수 있다.",
+      "다음 주에는 오라클 실적(14일), 플로리다 G20 정상회의와 미중 정상회담(14~15일), 마이크론 실적(17일)이 이어져 반도체·AI 투자 심리를 가늠할 기회다."
+    ]
+  },
+  {
     "date": "2026-12-11",
     "generatedAt": "2026-12-11T07:51:29+09:00",
     "markets": "10일(현지시간) 뉴욕증시는 11월 소비자물가 발표와 AI 투자 자금 우려가 겹치며 급락했다. S&P 500은 2.9% 내린 7,046.57, 나스닥은 3.0% 내린 23,334.34, 다우는 3.1%(1,586.58포인트) 내린 49,148.59로 마감했고 VIX는 26대로 뛰었다. 원·달러 환율은 10일 서울 주간 거래에서 1.3원 오른 1,321.2원으로 마감했다.",
